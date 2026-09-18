@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+  --sky-top: #05070c;
+  --sky-mid: #0d1424;
+  --sky-low: #141d32;
+  --slope-far: #0c1121;
+  --slope-near: #080d18;
+  --star: #eef1f8;
+  --ink: #e8ecf5;
+  --ink-muted: #8fa3c9;
+  --accent: #c9a876;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sky-top);
+  font-family: 'Inter', sans-serif;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+
+  background: linear-gradient(180deg,
+      var(--sky-top) 0%,
+      var(--sky-mid) 55%,
+      var(--sky-low) 100%);
+}
+
+/* Starfield */
+.stars {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  background: var(--star);
+  border-radius: 5cqb;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* A couple of stars slight scale pulse for variety */
+.star.bright {
+  box-shadow: 0 0 10px 0 rgba(238, 241, 248, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* Mountain silhouettes */
+.silhouette {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80%;
+  min-height: 200px;
+}
+
+.slope-far {
+  fill: var(--slope-far);
+}
+
+.slope-near {
+  fill: var(--slope-near);
+}
+
+/* Content */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 100svh;
+  padding: clamp(24px, 5vw, 64px);
+}
+
+h1 {
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 0.40em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: clamp(30px, 30vw, 60px);
+  line-height: 1.08;
+  color: var(--ink);
+  margin: 20px 0 60px;
+}

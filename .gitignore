@@ -1,0 +1,16 @@
+# Environment variables
+.env
+
+node_modules/
+jslintcache/
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
