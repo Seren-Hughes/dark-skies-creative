@@ -31,15 +31,25 @@ window.addEventListener('DOMContentLoaded', () => {
 
   const h1 = document.querySelector('.hero-content h1');
   const h2 = document.querySelector('.hero-content h2');
+  const scrollPrompt = document.querySelector('#scrollPrompt');
 
-  // h1 appears first
+  // hero h1 appears first
   setTimeout(() => {
     h1.classList.add('reveal');
   }, 1900); 
 
-  // h2 follows after
+  // hero h2 follows after
   setTimeout(() => {
     h2.classList.add('reveal');
-  }, 3900);
+  }, 4000);
+
+  // vertical dots scrollPrompt appears after h2
+  setTimeout(() => {
+    scrollPrompt.classList.add('reveal');
+  }, 5400);
 }, { once: true });
+
+
+
+  
 });
