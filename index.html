@@ -8,22 +8,22 @@
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 
-<body>
+<body class="intro-locked">
   <section class="hero">
     <!-- Loading state, shown until the Eryri image has finished loading -->
-  <div class="loading-state" id="loadingState">
-    <span class="loading-text">Loading...</span>
-  </div>
+    <div class="loading-state" id="loadingState">
+      <span class="loading-text">Loading...</span>
+    </div>
 
-  <!-- Background image of Eryri (Snowdonia) on first visit fades out to css gradient, stars and svg-->
-  <div class="eryri-image" id="eryriImage">
-  <span class="eryri-caption">Eryri, Snowdonia</span>
-  </div>
+    <!-- Background image of Eryri (Snowdonia) on first visit fades out to css gradient, stars and svg-->
+    <div class="eryri-image" id="eryriImage">
+      <span class="eryri-caption">Eryri, Snowdonia</span>
+    </div>
 
-  <!-- Tap/click prompt, shown once the eryri image is ready -->
-  <button class="begin-prompt" id="beginPrompt" aria-label="Enter the site">
-    <span>Tap anywhere to begin</span>
-  </button>
+    <!-- Tap/click prompt, shown once the eryri image is ready -->
+    <button class="begin-prompt" id="beginPrompt" aria-label="Enter the site">
+      <span>Tap anywhere to begin</span>
+    </button>
 
     <div class="stars" id="stars" aria-hidden="true"></div>
 
@@ -31,8 +31,7 @@
     <!-- Cheat sheet for SVG paths https://www.devtools.tools/cheatsheets/svg-->
     <!--  m - move to, l - line to, h - horizontal line to, v - vertical line to, z - close path -->
     <svg class="silhouette" viewBox="0 0 1440 680" preserveAspectRatio="none" aria-hidden="true">
-      <path class="slope-far" 
-        d="M 109,472
+      <path class="slope-far" d="M 109,472
         L -1,530
         V 679
         H 1440
@@ -50,10 +49,9 @@
         L 230,563
         L 110,472
         Z">
-        </path>
-        
-      <path class="slope-near" 
-        d="M 185,570
+      </path>
+
+      <path class="slope-near" d="M 185,570
         L 0,637
         V 680
         H 1440
@@ -80,7 +78,22 @@
         <span class="scroll-dot"></span>
       </div>
     </div>
-  
+
+  </section>
+
+  <section class="hero-part-two">
+    <h3>Web Design & Branding</h3>
+    <p>Creating spaces that feel like you, not everyone else.</p>
+    <div class="hero-buttons">
+      <button class="see-work">See the Work</button>
+      <button class="start-project">Start a Project</button>
+    </div>
+
+    <div class="scroll-prompt part-two-prompt" id="partTwoPrompt" aria-hidden="true">
+      <span class="scroll-dot"></span>
+      <span class="scroll-dot"></span>
+      <span class="scroll-dot"></span>
+    </div>
   </section>
 
   <script src="assets/js/eryri.js"></script>

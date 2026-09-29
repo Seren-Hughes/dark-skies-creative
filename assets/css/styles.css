@@ -16,6 +16,10 @@
   box-sizing: border-box;
 }
 
+body.intro-locked {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   background: var(--sky-top);
@@ -48,8 +52,15 @@ body {
 }
 
 @keyframes loadingPulse {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.9; }
+
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
 }
 
 /* Tap-to-begin prompt */
@@ -85,8 +96,15 @@ body {
 }
 
 @keyframes promptPulse {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 .eryri-image {
@@ -99,7 +117,7 @@ body {
   z-index: 9;
   filter: brightness(1) blur(0px);
   transform: scale(1);
-  transition: 
+  transition:
     filter 2s ease-in-out,
     opacity 4.5s ease-in-out 0.5s,
     transform 3s ease-in-out;
@@ -131,7 +149,9 @@ body {
 }
 
 .hero {
-  position: relative;
+  position: sticky;
+  top: 0;
+  height: 100svh;
   width: 100%;
   min-height: 100svh;
   overflow: hidden;
@@ -186,6 +206,8 @@ body {
   width: 100%;
   height: 80%;
   min-height: 200px;
+  transition: transform 0.1s linear;
+  will-change: transform;
 }
 
 .slope-far {
@@ -207,7 +229,11 @@ body {
   text-align: center;
   min-height: 100svh;
   padding: clamp(24px, 5vw, 64px);
-  
+}
+
+.hero-content h1,
+.hero-content h2 {
+  will-change: opacity, transform;
 }
 
 h1 {
@@ -245,6 +271,7 @@ h2.reveal {
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -271,6 +298,11 @@ h2.reveal {
   opacity: 1;
 }
 
+.scroll-prompt.is-hidden {
+  opacity: 0;
+  transition: none;
+}
+
 .scroll-dot {
   width: 9px;
   height: 9px;
@@ -281,15 +313,34 @@ h2.reveal {
 }
 
 /* brightness animation travels downward */
-.scroll-dot:nth-child(1) { animation-delay: 0s; }
-.scroll-dot:nth-child(2) { animation-delay: 0.3s; }
-.scroll-dot:nth-child(3) { animation-delay: 0.6s; }
+.scroll-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.scroll-dot:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.scroll-dot:nth-child(3) {
+  animation-delay: 0.6s;
+}
 
 @keyframes dotFlow {
-  0%   { opacity: 0; }
-  30%  { opacity: 1; }
-  60%  { opacity: 0.1; }
-  100% { opacity: 0; }
+  0% {
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  60% {
+    opacity: 0.1;
+  }
+
+  100% {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -297,4 +348,97 @@ h2.reveal {
     animation: none;
     opacity: 0.6;
   }
+}
+
+.hero-part-two {
+  position: relative;
+  top: -50svh;
+  z-index: 2;
+  min-height: 100svh;
+  margin-bottom: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: transparent;
+  pointer-events: none;
+}
+
+.hero-part-two.is-visible {
+  pointer-events: auto;
+}
+
+.hero-part-two h3,
+.hero-part-two p,
+.hero-part-two button {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1s ease-out,
+    transform 1s ease-out;
+}
+
+.hero-part-two.is-visible h3,
+.hero-part-two.is-visible p,
+.hero-part-two.is-visible button {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-part-two p {
+  transition-delay: 0.15s;
+}
+
+.hero-part-two button {
+  transition-delay: 0.3s;
+}
+
+h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  color: var(--ink-muted);
+  font-size: 3rem;
+  max-width: 600px;
+  margin: 16px auto;
+}
+
+p {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 30px;
+  margin-top: 32px;
+}
+
+.hero-buttons .see-work {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.5;
+  background: none;
+  border: 1.2px solid var(--ink);
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 7px 20px;
+}
+
+.hero-buttons .start-project {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  color: #142039;
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 7px 20px;
 }

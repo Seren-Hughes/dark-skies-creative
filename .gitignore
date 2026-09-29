@@ -14,3 +14,19 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 .DS_Store
+
+node_modules/
+dist/
+build/
+.cache/
+.vscode/
+.git/
+*.min.js
+*.map
+config.yaml
+.continue/
+.continueignore
+
+# Logs
+logs/
+*.log
