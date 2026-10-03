@@ -76,6 +76,8 @@ window.addEventListener('DOMContentLoaded', () => {
     silhouette.classList.add('slide-out');
     heroContent.classList.add('exit');
     heroGradient.classList.add('deepen');
+    starsEl.classList.add('rise');
+    starsLower.classList.add('rise');
     setTimeout(() => starsLower.classList.add('reveal'), 400);
 
     // Stagger part-two content — same rhythm as h1 / h2
@@ -117,6 +119,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
     // Reverse environment
     heroGradient.classList.remove('deepen');
+    starsEl.classList.remove('rise');
+    starsLower.classList.remove('rise');
     starsLower.classList.remove('reveal');
     silhouette.classList.remove('slide-out');
 

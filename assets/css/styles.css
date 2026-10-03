@@ -1,15 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 :root {
-  --sky-top: #05070c;
-  --sky-mid: #0d1424;
-  --sky-low: #141d32;
+  --sky-top: #080b13;
+  --sky-mid: #0f172a;
+  --sky-low: #1c2846;
   --slope-far: #0c1121;
   --slope-near: #080d18;
   --star: #eef1f8;
   --ink: #e8ecf5;
   --ink-muted: #8fa3c9;
   --accent: #c9a876;
+  --star-shift: 12svh; /* how far the sky travels; increase for a bigger move */
 }
 
 * {
@@ -129,6 +130,7 @@ body {
   opacity: 0;
   filter: brightness(0.1) blur(1px);
   transform: scale(1.1);
+  pointer-events: none;
 }
 
 .eryri-caption {
@@ -165,10 +167,10 @@ body {
   height: 100svh;
   background: linear-gradient(180deg,
       var(--sky-top) 0%,
-      var(--sky-mid) 46%,
+      var(--sky-mid) 56%,
       var(--sky-low) 100%);
   transform: translateY(0);
-  transition: transform 2.4s ease-in-out;
+  transition: transform 2.5s ease-in-out;
   z-index: 0;
 }
 
@@ -181,6 +183,11 @@ body {
   position: absolute;
   inset: 0;
   z-index: 1;
+  transition: transform 2.2s ease-in-out;
+}
+
+.stars.rise {
+  transform: translateY(calc(var(--star-shift) * -1));
 }
 
 .star {
@@ -219,11 +226,18 @@ body {
   inset: 0;
   z-index: 1;
   opacity: 0;
-  transition: opacity 2.2s ease-in-out 0.6s;
+  transform: translateY(var(--star-shift));
+  transition:
+    opacity 2.2s ease-in-out 0.6s,
+    transform 2.2s ease-in-out;
 }
 
 .stars-lower.reveal {
   opacity: 1;
+}
+
+.stars-lower.rise {
+  transform: translateY(0);
 }
 
 /* ---------- Mountain silhouettes ---------- */
@@ -235,6 +249,7 @@ body {
   height: 80%;
   min-height: 200px;
   z-index: 1;
+  filter: drop-shadow(0 90px 20px rgb(221, 237, 249));
   transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
@@ -475,7 +490,7 @@ h3 {
   letter-spacing: 0.10em;
   text-transform: uppercase;
   padding: 14px 28px;
-  border-radius: 2px;
+  border-radius: 5px;
   cursor: pointer;
   border: 1px solid var(--ink-muted);
   background: transparent;
@@ -495,15 +510,15 @@ h3 {
   letter-spacing: 0.10em;
   text-transform: uppercase;
   padding: 14px 28px;
-  border-radius: 2px;
+  border-radius: 5px;
   cursor: pointer;
   border: 1px solid var(--accent);
-  background: var(--accent);
-  color: var(--sky-top);
+  background: transparent;
+  color: var(--ink);
   transition: background 0.3s, color 0.3s;
 }
 
 .hero-buttons .start-project:hover {
-  background: transparent;
-  color: var(--accent);
+  background: var(--accent);
+  color: var(--sky-top);
 }
