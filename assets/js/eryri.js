@@ -16,6 +16,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const ptH3 = heroPartTwo.querySelector('h3');
   const ptP = heroPartTwo.querySelector('p');
   const ptButtons = heroPartTwo.querySelector('.hero-buttons');
+  const siteNav = document.getElementById('siteNav');
 
   // ---------- Image preload + intro ---------- //
   const preloadImg = new Image();
@@ -92,13 +93,14 @@ window.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
       ptButtons.classList.remove('hide');
       ptButtons.classList.add('reveal');
+      siteNav.classList.add('visible');
       heroPartTwo.style.pointerEvents = 'auto';
     }, 4200);
 
     // Show part-two scroll prompt then unlock
     setTimeout(() => {
-      partTwoPrompt.classList.add('reveal');
-      document.body.classList.remove('transition-locked');
+    partTwoPrompt.classList.add('reveal');
+    document.body.classList.remove('transition-locked');
     }, 5400);
   }
 
@@ -112,6 +114,7 @@ window.addEventListener('DOMContentLoaded', () => {
     // Hide part-two
     heroPartTwo.style.pointerEvents = 'none';
     partTwoPrompt.classList.remove('reveal');
+    siteNav.classList.remove('visible');
     [ptH3, ptP, ptButtons].forEach(el => {
       el.classList.remove('reveal');
       el.classList.add('hide');
