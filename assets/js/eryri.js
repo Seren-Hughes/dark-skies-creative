@@ -113,7 +113,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     // Hide part-two
     heroPartTwo.style.pointerEvents = 'none';
-    partTwoPrompt.classList.remove('reveal');
+    partTwoPrompt.classList.remove('reveal','hide');
     siteNav.classList.remove('visible');
     [ptH3, ptP, ptButtons].forEach(el => {
       el.classList.remove('reveal');
@@ -181,11 +181,23 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function updatePartTwoPrompt() {
+  if (!transitionStarted) return;
+
+  partTwoPrompt.classList.toggle(
+    'hide',
+    window.scrollY > 24
+  );
+}
+
+window.addEventListener('scroll', updatePartTwoPrompt, {
+  passive: true
+});
+
   window.addEventListener('wheel', handleWheel, { passive: false });
   window.addEventListener('touchstart', handleTouchStart, { passive: true });
   window.addEventListener('touchmove', handleTouchMove, { passive: false });
 
-  // Add at the bottom of your existing JS, after hero scroll logic is set up
 
 // ─── Services Carousel ─────────────────────────────────────────
 

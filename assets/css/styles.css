@@ -593,7 +593,8 @@ h3 {
 .services {
   position: relative;
   background: transparent;
-  padding: 6rem 0 5rem;
+  margin-top: -9svh;
+  padding: 6rem 6rem 5rem;
   background-color: transparent;
   overflow: hidden; /* prevents horizontal bleed outside the section */
 }
@@ -612,12 +613,6 @@ h3 {
   text-transform: uppercase;
   margin-bottom: 1rem;
   color: var(--color-text, #f0f0f0);
-}
-
-.services__intro p {
-  color: var(--color-text-muted, #888);
-  font-size: 1rem;
-  line-height: 1.7;
 }
 
 /* Carousel */
@@ -652,7 +647,9 @@ h3 {
   flex-shrink: 0;
   /* Mobile: 1 card visible */
   width: calc(100vw - 3rem); /* full viewport minus side padding */
-  background: var(--color-surface, #141414);
+  background: var(--color-surface, #38383813);
+  backdrop-filter: blur(1px);
+  z-index: 2;
   border: 1px solid var(--color-border, #222);
   border-radius: 0.5rem;
   padding: 2.25rem 2rem;
@@ -664,7 +661,7 @@ h3 {
 
 .services__card:hover {
   border-color: var(--color-accent, #c8a96e);
-  transform: translateY(-3px);
+  
 }
 
 .services__card-icon {
@@ -717,6 +714,16 @@ h3 {
 
 .services__arrow--prev { left: 0.5rem; }
 .services__arrow--next { right: 0.5rem; }
+
+
+.services-note {
+  margin: 4rem auto 0;
+  padding: 0 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-text-muted, #888);
+  text-align: left;
+}
 
 /* Hide arrows on touch devices — swipe is natural there */
 @media (hover: none) {
