@@ -22,6 +22,7 @@ body.transition-locked {
   overflow: hidden;
 }
 
+/* ---------- Main body ---------- */
 body {
   margin: 0;
   background: var(--sky-top);
@@ -160,7 +161,7 @@ body {
 
 /* Gradient on its own layer so it can slide on transition */
 .hero-gradient {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
@@ -180,7 +181,7 @@ body {
 
 /* ---------- Starfield ---------- */
 .stars {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 1;
   transition: transform 2.2s ease-in-out;
@@ -222,7 +223,7 @@ body {
 
 /* Lower stars revealed after mountains slide away */
 .stars-lower {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 1;
   opacity: 0;
@@ -406,7 +407,7 @@ h2.reveal {
 
 /* ---------- Hero part two ---------- */
 .hero-part-two {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 4;
   display: flex;
@@ -417,6 +418,7 @@ h2.reveal {
   padding: clamp(24px, 5vw, 64px);
   pointer-events: none;
   background: transparent;
+  height: 100svh;
 }
 
 /* Start hidden — same base state as h1/h2 */
@@ -584,6 +586,192 @@ h3 {
 .nav-links a:hover,
 .nav-links a:focus-visible {
   color: var(--accent);
+}
+
+/* ─── Services Section ─────────────────────────────────────── */
+
+.services {
+  position: relative;
+  background: transparent;
+  padding: 6rem 0 5rem;
+  background-color: transparent;
+  overflow: hidden; /* prevents horizontal bleed outside the section */
+}
+
+.services__intro {
+  text-align: center;
+  padding: 0 1.5rem 3rem;
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.services__intro h2 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  color: var(--color-text, #f0f0f0);
+}
+
+.services__intro p {
+  color: var(--color-text-muted, #888);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Carousel */
+
+.services__carousel-wrapper {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+  padding: 0.5rem 1.5rem 1.5rem;
+  cursor: grab;
+}
+
+.services__carousel-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.services__carousel {
+  display: flex;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  /* ensure the track is wide enough so snap works correctly */
+  width: max-content;
+}
+
+/* Card sizing — controls how many are visible per breakpoint */
+
+.services__card {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  /* Mobile: 1 card visible */
+  width: calc(100vw - 3rem); /* full viewport minus side padding */
+  background: var(--color-surface, #141414);
+  border: 1px solid var(--color-border, #222);
+  border-radius: 0.5rem;
+  padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.services__card:hover {
+  border-color: var(--color-accent, #c8a96e);
+  transform: translateY(-3px);
+}
+
+.services__card-icon {
+  font-size: 1.5rem;
+  color: var(--color-accent, #c8a96e);
+  line-height: 1;
+}
+
+.services__card h3 {
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text, #f0f0f0);
+  margin: 0;
+}
+
+.services__card p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--color-text-muted, #888);
+  margin: 0;
+}
+
+/* ─── Carousel arrows ─────────────────────────────────────── */
+
+.services__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  background: rgba(10, 10, 15, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-text, #f0f0f0);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease, border-color 0.3s ease;
+}
+
+.services__arrow:hover {
+  border-color: var(--color-accent, #c8a96e);
+}
+
+.services__arrow--prev { left: 0.5rem; }
+.services__arrow--next { right: 0.5rem; }
+
+/* Hide arrows on touch devices — swipe is natural there */
+@media (hover: none) {
+  .services__arrow { display: none; }
+}
+
+/* Tablet: 2 cards visible */
+
+@media (min-width: 640px) {
+  .services__card {
+    /* (viewport - side padding - 1 gap) / 2 */
+    width: calc((100vw - 3rem - 1.25rem) / 2);
+  }
+}
+
+/* Desktop: 3 cards visible */
+
+@media (min-width: 1024px) {
+  .services__carousel-wrapper {
+    padding-inline: 3rem;
+  }
+
+  .services__card {
+    /* (viewport - side padding - 2 gaps) / 3 */
+    width: calc((100vw - 6rem - 2.5rem) / 3);
+  }
+}
+
+/* Scroll hint dots */
+
+.services__scroll-hint {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1.75rem;
+}
+
+.services__scroll-hint span {
+  display: block;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--color-border, #222);
+}
+
+.services__scroll-hint span:first-child {
+  background: var(--color-accent, #c8a96e);
+}
+
+/* Hide scroll hint on desktop where all/most cards are visible */
+
+@media (min-width: 1024px) {
+  .services__scroll-hint {
+    display: none;
+  }
 }
 
 /* -------------------------------------------- */

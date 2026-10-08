@@ -150,8 +150,18 @@ window.addEventListener('DOMContentLoaded', () => {
   let touchStartY = 0;
 
   function handleWheel(e) {
-    if (e.deltaY > 0) runTransition();
-    if (e.deltaY < 0) reverseTransition();
+    const atTop = window.scrollY <= 1;
+
+    if (e.deltaY > 0 && !transitionStarted && atTop) {
+      e.preventDefault();
+      runTransition();
+      return;
+    }
+
+    if (e.deltaY < 0 && transitionStarted && atTop) {
+      e.preventDefault();
+      reverseTransition();
+    }
   }
 
   function handleTouchStart(e) {
@@ -160,11 +170,153 @@ window.addEventListener('DOMContentLoaded', () => {
 
   function handleTouchMove(e) {
     const delta = touchStartY - e.touches[0].clientY;
-    if (delta > 10) runTransition();
-    if (delta < -10) reverseTransition();
+    if (delta > 10 && !transitionStarted) {
+      e.preventDefault();
+      runTransition();
+    }
+
+    if (delta < -10 && transitionStarted) {
+      e.preventDefault();
+      reverseTransition();
+    }
   }
 
-  window.addEventListener('wheel', handleWheel, { passive: true });
+  window.addEventListener('wheel', handleWheel, { passive: false });
   window.addEventListener('touchstart', handleTouchStart, { passive: true });
-  window.addEventListener('touchmove', handleTouchMove, { passive: true });
+  window.addEventListener('touchmove', handleTouchMove, { passive: false });
+
+  // Add at the bottom of your existing JS, after hero scroll logic is set up
+
+// ─── Services Carousel ─────────────────────────────────────────
+
+(function () {
+  const wrapper = document.querySelector('.services__carousel-wrapper');
+  const track   = document.querySelector('.services__carousel');
+  const dots    = document.querySelectorAll('.services__scroll-hint span');
+
+  if (!wrapper || !track) return;
+
+  // ── How many cards visible at current breakpoint ──
+  function visibleCount() {
+    if (window.innerWidth >= 1024) return 3;
+    if (window.innerWidth >= 640)  return 2;
+    return 1;
+  }
+
+  // ── Card width (including gap) ──
+  function cardStepWidth() {
+    const card = track.querySelector('.services__card');
+    if (!card) return 0;
+    const gap = parseFloat(getComputedStyle(track).gap) || 20;
+    return card.offsetWidth + gap;
+  }
+
+  // ── Total scrollable steps ──
+  function totalSteps() {
+    const cards = track.querySelectorAll('.services__card');
+    return Math.max(0, cards.length - visibleCount());
+  }
+
+  // ── Current step based on scroll position ──
+  function currentStep() {
+    const step = cardStepWidth();
+    return step > 0 ? Math.round(wrapper.scrollLeft / step) : 0;
+  }
+
+  // ── Scroll to a given step ──
+  function scrollToStep(step) {
+    const steps = totalSteps();
+    step = Math.max(0, Math.min(step, steps));
+    wrapper.scrollTo({ left: step * cardStepWidth(), behavior: 'smooth' });
+  }
+
+  // ── Update dot indicators ──
+  function updateDots() {
+    const step  = currentStep();
+    const steps = totalSteps();
+    dots.forEach((dot, i) => {
+      const active = steps === 0
+        ? i === 0
+        : i === Math.round((step / steps) * (dots.length - 1));
+      dot.style.background = active
+        ? 'var(--color-accent, #c8a96e)'
+        : 'var(--color-border, #222)';
+    });
+  }
+
+  // ── Arrow buttons (injected) ──
+  const prevBtn = document.createElement('button');
+  const nextBtn = document.createElement('button');
+  prevBtn.className = 'services__arrow services__arrow--prev';
+  nextBtn.className = 'services__arrow services__arrow--next';
+  prevBtn.setAttribute('aria-label', 'Previous service');
+  nextBtn.setAttribute('aria-label', 'Next service');
+  prevBtn.innerHTML = '&#8592;';
+  nextBtn.innerHTML = '&#8594;';
+
+  const carouselSection = document.querySelector('.services');
+  if (carouselSection) {
+    const wrapperParent = wrapper.parentElement;
+    wrapperParent.style.position = 'relative';
+    wrapperParent.appendChild(prevBtn);
+    wrapperParent.appendChild(nextBtn);
+  }
+
+  prevBtn.addEventListener('click', () => scrollToStep(currentStep() - 1));
+  nextBtn.addEventListener('click', () => scrollToStep(currentStep() + 1));
+
+  // ── Update arrows visibility ──
+  function updateArrows() {
+    const step  = currentStep();
+    const steps = totalSteps();
+    prevBtn.style.opacity = step <= 0       ? '0.2' : '1';
+    nextBtn.style.opacity = step >= steps   ? '0.2' : '1';
+    prevBtn.style.pointerEvents = step <= 0     ? 'none' : 'auto';
+    nextBtn.style.pointerEvents = step >= steps ? 'none' : 'auto';
+  }
+
+  // ── Mouse drag to scroll ──
+  let isDragging = false;
+  let startX     = 0;
+  let startLeft  = 0;
+
+  wrapper.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    startX     = e.pageX;
+    startLeft  = wrapper.scrollLeft;
+    wrapper.style.cursor = 'grabbing';
+    wrapper.style.userSelect = 'none';
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    wrapper.scrollLeft = startLeft - (e.pageX - startX);
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    wrapper.style.cursor = 'grab';
+    wrapper.style.userSelect = '';
+    // snap to nearest step on release
+    scrollToStep(currentStep());
+  });
+
+  // ── Sync dots and arrows on scroll ──
+  wrapper.addEventListener('scroll', () => {
+    updateDots();
+    updateArrows();
+  }, { passive: true });
+
+  // ── Recalculate on resize ──
+  window.addEventListener('resize', () => {
+    updateDots();
+    updateArrows();
+  });
+
+  // ── Init ──
+  updateDots();
+  updateArrows();
+})();
+
 });

@@ -10,8 +10,23 @@
 
 <body class="intro-locked">
 
+  <!--Navigation-->
+  <nav class="site-nav" id="siteNav" aria-label="Main">
+    <a class="nav-brand" href="#hero">Dark Skies Creative</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#resources">Resources</a></li>
+    </ul>
+  </nav>
+
+  <!--Background elements for whole site-->
+  <div class="hero-gradient" id="heroGradient"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+
   <section class="hero" id="hero">
-    <div class="hero-gradient" id="heroGradient"></div>
 
     <div class="loading-state" id="loadingState">
       <span class="loading-text">Loading...</span>
@@ -25,8 +40,7 @@
       <span>Tap anywhere to begin</span>
     </button>
 
-    <div class="stars" id="stars" aria-hidden="true"></div>
-
+    <!--Silhouette of the mountains-->
     <svg class="silhouette" id="silhouette" viewBox="0 0 1440 680" preserveAspectRatio="none" aria-hidden="true">
       <path class="slope-far" d="M 109,472
         L -1,530
@@ -74,32 +88,73 @@
         <span class="scroll-dot"></span>
       </div>
     </div>
+
+    <div class="hero-part-two" id="heroPartTwo">
+      <h3>Web Design &amp; Branding</h3>
+      <p>Creating spaces that feel like you, not everyone else.</p>
+      <div class="hero-buttons">
+        <button class="see-work">See the Work</button>
+        <button class="start-project">Start a Project</button>
+      </div>
+      <div class="scroll-prompt part-two-prompt" id="partTwoPrompt" aria-hidden="true">
+        <span class="scroll-dot"></span>
+        <span class="scroll-dot"></span>
+        <span class="scroll-dot"></span>
+      </div>
+    </div>
   </section>
 
-  <section class="hero-part-two" id="heroPartTwo">
-    <h3>Web Design &amp; Branding</h3>
-    <p>Creating spaces that feel like you, not everyone else.</p>
-    <div class="hero-buttons">
-      <button class="see-work">See the Work</button>
-      <button class="start-project">Start a Project</button>
+  <section class="services" id="services">
+    <h3>Services</h3>
+  
+    <div class="services__carousel-wrapper">
+      <ul class="services__carousel" role="list">
+
+        <li class="services__card">
+          <div class="services__card-icon" aria-hidden="true">✦</div>
+          <h3>Brand Identity</h3>
+          <p>Logos, colour palettes and visual systems that give your brand a clear, consistent voice.</p>
+        </li>
+
+        <li class="services__card">
+          <div class="services__card-icon" aria-hidden="true">◻</div>
+          <h3>Website Design</h3>
+          <p>Considered layouts and visual design that balance aesthetics with usability.</p>
+        </li>
+
+        <li class="services__card">
+          <div class="services__card-icon" aria-hidden="true">◈</div>
+          <h3>UX &amp; Prototyping</h3>
+          <p>Wireframes and interactive prototypes that test ideas before a line of code is written.</p>
+        </li>
+
+        <li class="services__card">
+          <div class="services__card-icon" aria-hidden="true">⬡</div>
+          <h3>Responsive Build</h3>
+          <p>Hand-coded HTML and CSS that works beautifully across every screen size.</p>
+        </li>
+
+        <li class="services__card">
+          <div class="services__card-icon" aria-hidden="true">◎</div>
+          <h3>E-commerce</h3>
+          <p>Shopify and custom storefronts designed to convert browsers into buyers.</p>
+        </li>
+
+        <li class="services__card">
+          <div class="services__card-icon" aria-hidden="true">△</div>
+          <h3>Performance &amp; SEO</h3>
+          <p>Optimised, fast-loading sites built with clean markup and core web vitals in mind.</p>
+        </li>
+
+      </ul>
     </div>
-    <div class="scroll-prompt part-two-prompt" id="partTwoPrompt" aria-hidden="true">
-      <span class="scroll-dot"></span>
-      <span class="scroll-dot"></span>
-      <span class="scroll-dot"></span>
+
+    <div class="services__scroll-hint" aria-hidden="true">
+      <span></span><span></span><span></span>
     </div>
+
   </section>
 
-  <nav class="site-nav" id="siteNav" aria-label="Main">
-  <a class="nav-brand" href="#hero">Dark Skies Creative</a>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#work">Work</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#resources">Resources</a></li>
-  </ul>
-</nav>
 
   <script src="assets/js/eryri.js"></script>
   <script src="assets/js/stars.js"></script>
