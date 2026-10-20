@@ -10,12 +10,20 @@
   --ink: #e8ecf5;
   --ink-muted: #8fa3c9;
   --accent: #c9a876;
-  --star-shift: 12svh;
   /* how far the sky travels; increase for a bigger move */
+  --star-shift: 12svh;
+  /* paddings for scroll snap sections */
+  --services-top-space: clamp(84px, 12vh, 140px);
+  --nav-offset: clamp(72px, 10vh, 112px);
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
 }
 
 body.intro-locked,
@@ -152,6 +160,13 @@ body {
 }
 
 /* ---------- Hero section ---------- */
+
+/* scroll snap for the hero section so it fills the viewport */
+.hero {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
 .hero {
   position: relative;
   width: 100%;
@@ -590,16 +605,32 @@ h3 {
 }
 
 /* ─── Services Section ─────────────────────────────────────── */
+  
+/* Scroll snap for the services section so it fills the viewport */
+
+.services-label {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: var(--nav-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+  }
+}
 
 .services {
   position: relative;
   z-index: 2;
-  min-height: 100svh;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   padding: clamp(32px, 6vw, 80px) clamp(20px, 5vw, 64px);
-  margin-top: -60px;
+  min-height: calc(100svh + var(--services-top-space));
+  padding-top: var(--services-top-space);
+  margin-top: 0px;
 }
 
 .services-inner {
@@ -609,16 +640,20 @@ h3 {
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
+  transform: none;
 }
 
 .services .services-label {
-  margin: 0 0 20px;
+  margin: 0 0 30px;
   font-size: 1.1rem;
   font-weight: 300;
   line-height: 1.2;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--ink-muted);
+  opacity: 1;
+  transform: none;
+  animation: none;
 }
 
 .service-list {
@@ -626,6 +661,9 @@ h3 {
   margin: 0;
   padding: 0;
   counter-reset: service;
+  background: rgba(8, 11, 19, 0.25);
+  backdrop-filter: blur(2px);
+  border-radius: 9px;
 }
 
 .service-row {
@@ -718,31 +756,7 @@ span.signoff-role {
   }
 }
 
-/* Reveal (unchanged): same fadeInUp as the hero text, staggered */
-.services .services-item {
-  opacity: 0;
-  transform: translateY(20px);
-}
 
-.services.is-visible .services-item {
-  animation: fadeInUp 1.1s ease-out forwards;
-}
-
-.services.is-visible .services-item:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.services.is-visible .services-item:nth-child(3) {
-  animation-delay: 0.5s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .services .services-item {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-}
 
 /* -------------------------------------------- */
 /* ---------- Responsive adjustments ---------- */
@@ -760,5 +774,10 @@ span.signoff-role {
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px 18px;
+  }
+  
+  /* Snap margin for services label to account for nav height on small screens */
+  .services-label {
+    scroll-margin-top: 112px;
   }
 }

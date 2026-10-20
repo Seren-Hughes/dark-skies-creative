@@ -148,6 +148,9 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // ---------- Input handling ----------
   let touchStartY = 0;
+  let reverseWheelIntent = 0;
+  let reverseWheelReset;
+  const reverseWheelThreshold = 240;
 
   function handleWheel(e) {
     const atTop = window.scrollY <= 1;
@@ -159,7 +162,25 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     if (e.deltaY < 0 && transitionStarted && atTop) {
+      const delta = e.deltaMode === 1
+        ? e.deltaY * 16
+        : e.deltaMode === 2
+          ? e.deltaY * window.innerHeight
+          : e.deltaY;
+
+      reverseWheelIntent += Math.abs(delta);
+
+      clearTimeout(reverseWheelReset);
+      reverseWheelReset = setTimeout(() => {
+        reverseWheelIntent = 0;
+      }, 180);
+
+      if (reverseWheelIntent < reverseWheelThreshold) {
+        return;
+      }
+
       e.preventDefault();
+      reverseWheelIntent = 0;
       reverseTransition();
     }
   }
@@ -175,7 +196,7 @@ window.addEventListener('DOMContentLoaded', () => {
       runTransition();
     }
 
-    if (delta < -10 && transitionStarted) {
+    if (delta < -100 && transitionStarted) {
       e.preventDefault();
       reverseTransition();
     }
@@ -197,21 +218,5 @@ window.addEventListener('scroll', updatePartTwoPrompt, {
   window.addEventListener('wheel', handleWheel, { passive: false });
   window.addEventListener('touchstart', handleTouchStart, { passive: true });
   window.addEventListener('touchmove', handleTouchMove, { passive: false });
-
-  // ---------- Services reveal ----------
-  const servicesSection = document.getElementById('services');
-
-  if (servicesSection) {
-    const servicesObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          servicesSection.classList.add('is-visible');
-          servicesObserver.unobserve(servicesSection); // reveal once only
-        }
-      });
-    }, { threshold: 0.25 });
-
-    servicesObserver.observe(servicesSection);
-  }
 
 });
