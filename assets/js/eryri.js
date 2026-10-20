@@ -66,6 +66,8 @@ window.addEventListener('DOMContentLoaded', () => {
   function runTransition() {
     if (transitionStarted) return;
     if (document.body.classList.contains('intro-locked')) return;
+
+    cancelTransitionTimers();
     transitionStarted = true;
     document.body.classList.add('transition-locked');
 
@@ -82,15 +84,17 @@ window.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => starsLower.classList.add('reveal'), 400);
 
     // Stagger part-two content — same rhythm as h1 / h2
-    setTimeout(() => {
+    scheduleTransition(() => {
       ptH3.classList.remove('hide');
       ptH3.classList.add('reveal');
     }, 1400);
-    setTimeout(() => {
+
+    scheduleTransition(() => {
       ptP.classList.remove('hide');
       ptP.classList.add('reveal');
     }, 3000);
-    setTimeout(() => {
+
+    scheduleTransition(() => {
       ptButtons.classList.remove('hide');
       ptButtons.classList.add('reveal');
       siteNav.classList.add('visible');
@@ -98,9 +102,9 @@ window.addEventListener('DOMContentLoaded', () => {
     }, 4200);
 
     // Show part-two scroll prompt then unlock
-    setTimeout(() => {
-    partTwoPrompt.classList.add('reveal');
-    document.body.classList.remove('transition-locked');
+    scheduleTransition(() => {
+      partTwoPrompt.classList.add('reveal');
+      document.body.classList.remove('transition-locked');
     }, 5400);
   }
 
@@ -108,6 +112,7 @@ window.addEventListener('DOMContentLoaded', () => {
   function reverseTransition() {
     if (!transitionStarted) return;
     if (document.body.classList.contains('transition-locked')) return;
+    cancelTransitionTimers();
     transitionStarted = false;
     document.body.classList.add('transition-locked');
 
@@ -115,9 +120,8 @@ window.addEventListener('DOMContentLoaded', () => {
     heroPartTwo.style.pointerEvents = 'none';
     partTwoPrompt.classList.remove('reveal','hide');
     siteNav.classList.remove('visible');
-    [ptH3, ptP, ptButtons].forEach(el => {
-      el.classList.remove('reveal');
-      el.classList.add('hide');
+    [ptH3, ptP, ptButtons].forEach((element) => {
+      element.classList.remove('reveal', 'hide');
     });
 
     // Reverse environment
@@ -128,22 +132,24 @@ window.addEventListener('DOMContentLoaded', () => {
     silhouette.classList.remove('slide-out');
 
     // Restore part-one content
-    setTimeout(() => {
+    scheduleTransition(() => {
       heroContent.classList.remove('exit');
-      [h1, h2].forEach(el => {
-        el.classList.remove('reveal');
-        void el.offsetWidth; // force reflow so animation restarts cleanly
-        el.classList.add('reveal');
+
+      [h1, h2].forEach((element) => {
+        element.classList.remove('reveal');
+        void element.offsetWidth;
+        element.classList.add('reveal');
       });
     }, 700);
 
-    // Restore part-one scroll prompt
-    setTimeout(() => {
+    scheduleTransition(() => {
       scrollPrompt.classList.remove('hide');
       scrollPrompt.classList.add('reveal');
     }, 1800);
 
-    setTimeout(() => document.body.classList.remove('transition-locked'), 2200);
+    scheduleTransition(() => {
+      document.body.classList.remove('transition-locked');
+    }, 2200);
   }
 
   // ---------- Input handling ----------
@@ -219,4 +225,19 @@ window.addEventListener('scroll', updatePartTwoPrompt, {
   window.addEventListener('touchstart', handleTouchStart, { passive: true });
   window.addEventListener('touchmove', handleTouchMove, { passive: false });
 
+  const transitionTimers = new Set();
+
+  function scheduleTransition(callback, delay) {
+    const timer = setTimeout(() => {
+      transitionTimers.delete(timer);
+      callback();
+    }, delay);
+
+    transitionTimers.add(timer);
+  }
+
+  function cancelTransitionTimers() {
+    transitionTimers.forEach(clearTimeout);
+    transitionTimers.clear();
+  }
 });
