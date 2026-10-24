@@ -157,8 +157,28 @@
     </div>
   </section>
 
+  <section class="work" id="work" aria-labelledby="workHeading">
+    <div class="work-inner">
+      <h2 class="work-label work-item" id="workHeading">Work</h2>
+      <div class="constellation" id="constellation" aria-label="Selected projects"></div>
+    </div>
+  </section>
+
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="Close project details">&times;</button>
+    <div class="dialog-preview" id="dialogPreview" aria-hidden="true"></div>
+    <div class="dialog-content">
+      <p class="dialog-kicker" id="dialogKicker"></p>
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogDescription"></p>
+      <p class="dialog-services" id="dialogServices"></p>
+      <a class="dialog-link" id="dialogLink" href="#" target="_blank" rel="noopener">View project <span aria-hidden="true">&#8599;</span></a>
+    </div>
+  </dialog>
+
   <script src="assets/js/eryri.js"></script>
   <script src="assets/js/stars.js"></script>
+  <script src="assets/js/work.js"></script>
 </body>
 
 </html>

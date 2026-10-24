@@ -22,7 +22,7 @@
 }
 
 html {
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity;
   scroll-behavior: smooth;
 }
 
@@ -605,7 +605,7 @@ h3 {
 }
 
 /* ─── Services Section ─────────────────────────────────────── */
-  
+
 /* Scroll snap for the services section so it fills the viewport */
 
 .services-label {
@@ -745,17 +745,265 @@ span.signoff-role {
 }
 
 
-@media (max-width: 760px) {
-  .services {
-    align-items: flex-start;
-  }
+/* ---------- Work constellation ---------- */
+.work {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  padding: clamp(88px, 12vw, 140px) clamp(20px, 5vw, 64px) 96px;
 
-  .service-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
+  overflow: visible;
 }
 
+.work-inner {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+}
+
+h2#workHeading {
+  margin: 0 0 0;
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.constellation {
+  position: relative;
+  min-height: min(68vw, 650px);
+  margin-top: 18px;
+  background-size: 170px 170px;
+  background-position: 20px 30px;
+}
+
+.constellation-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.constellation-lines line {
+  stroke: rgba(238, 241, 248, 0.7);
+  stroke-width: 0.1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 0.02 0.5;
+  filter: drop-shadow(0px 0px 1px rgba(251, 252, 253, 0.968));
+}
+
+.project-node {
+  position: absolute;
+  top: var(--star-y);
+  left: var(--star-x);
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+
+.project-node:hover,
+.project-node:focus-within,
+.project-node.is-selected {
+  z-index: 3;
+}
+
+.project-star {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--star);
+  box-shadow: 0 0 0 5px rgba(238, 241, 248, 0.05), 0 0 18px 5px rgba(238, 241, 248, 0.55);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-star.featured {
+  width: 34px;
+  height: 34px;
+  box-shadow: 0 0 0 8px rgba(201, 168, 118, 0.09), 0 0 28px 9px rgba(201, 168, 118, 0.75);
+}
+
+.project-node:hover .project-star,
+.project-node:focus-within .project-star,
+.project-node.is-selected .project-star {
+  outline: none;
+  transform: scale(1.2);
+  box-shadow: 0 0 0 8px rgba(238, 241, 248, 0.1), 0 0 30px 10px rgba(238, 241, 248, 0.8);
+}
+
+.project-node:hover .project-star.featured,
+.project-node:focus-within .project-star.featured,
+.project-node.is-selected .project-star.featured {
+  box-shadow: 0 0 0 10px rgba(201, 168, 118, 0.14), 0 0 38px 14px rgba(201, 168, 118, 0.9);
+}
+
+.project-preview {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  z-index: 4;
+  width: 220px;
+  padding: 14px;
+  color: var(--ink);
+  text-align: left;
+  background: rgba(18, 25, 42, 0.94);
+  border: 1px solid rgba(143, 163, 201, 0.5);
+  border-radius: 7px;
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.project-preview::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+.project-node:hover .project-preview,
+.project-node:focus-within .project-preview,
+.project-node.is-selected .project-preview {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.project-preview-art,
+.dialog-preview {
+  display: grid;
+  place-items: center;
+  color: rgba(238, 241, 248, 0.8);
+  background: linear-gradient(135deg, #283653, #111827 70%);
+  border: 1px solid rgba(238, 241, 248, 0.2);
+}
+
+.project-preview-art {
+  height: 92px;
+  margin-bottom: 12px;
+  font-size: 1.8rem;
+  letter-spacing: 0.08em;
+}
+
+.project-preview h3,
+.project-preview p {
+  margin: 0;
+}
+
+.project-preview h3 {
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.project-preview p {
+  margin-top: 5px;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.preview-link {
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  color: var(--accent);
+  background: transparent;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-dialog {
+  width: min(680px, calc(100% - 32px));
+  padding: 0;
+  color: var(--ink);
+  background: #111827;
+  border: 1px solid rgba(143, 163, 201, 0.6);
+  border-radius: 9px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+.project-dialog::backdrop {
+  background: rgba(3, 5, 10, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+.dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(238, 241, 248, 0.35);
+  border-radius: 50%;
+  color: var(--ink);
+  background: rgba(8, 11, 19, 0.55);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dialog-preview {
+  min-height: 220px;
+  font-size: 3rem;
+}
+
+.dialog-content {
+  padding: 28px clamp(22px, 5vw, 44px) 36px;
+}
+
+.dialog-kicker,
+.dialog-services {
+  color: var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dialog-kicker {
+  margin: 0 0 10px;
+}
+
+.dialog-content h2 {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-weight: 300;
+}
+
+.dialog-content>p:not(.dialog-kicker):not(.dialog-services) {
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.dialog-services {
+  margin: 22px 0;
+}
+
+.dialog-link {
+  display: inline-flex;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  text-underline-offset: 4px;
+}
 
 
 /* -------------------------------------------- */
@@ -775,9 +1023,47 @@ span.signoff-role {
     justify-content: center;
     gap: 8px 18px;
   }
-  
+
   /* Snap margin for services label to account for nav height on small screens */
-  .services-label {
+  .services,
+  .work {
     scroll-margin-top: 112px;
+  }.services {
+    align-items: flex-start;
+  }
+
+  .service-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .work {
+    min-height: 760px;
+  }
+
+  .constellation {
+    min-height: 570px;
+    margin-top: 8px;
+  }
+
+  .project-star {
+    width: 22px;
+    height: 22px;
+  }
+
+  .project-star.featured {
+    width: 30px;
+    height: 30px;
+  }
+
+  .project-preview {
+    top: calc(100% + 12px);
+    width: 190px;
+  }
+
+  .project-preview-art {
+    height: 72px;
   }
 }
