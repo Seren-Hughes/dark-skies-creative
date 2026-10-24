@@ -111,7 +111,7 @@ window.addEventListener('DOMContentLoaded', () => {
       // Edge stars align their preview to the star so it stays inside small viewports.
       if (project.x < 30) node.classList.add('preview-left');
       if (project.x > 70) node.classList.add('preview-right');
-
+      if (project.y > 50) node.classList.add('preview-above');
       if (project.featured) node.setAttribute('data-featured', 'true');
 
       const previewID = `project-preview-${index}`;

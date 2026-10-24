@@ -905,6 +905,10 @@ h2#workHeading {
     pointer-events: auto;
   }
 
+  .project-node.preview-above:hover .project-preview {
+    transform: translate(var(--preview-x), 0);
+  }
+
   /* Desktop previews close on pointer-out, so the explicit close control is touch-only. */
   .preview-close {
     display: none;
@@ -987,6 +991,22 @@ h2#workHeading {
 .project-dialog::backdrop {
   background: rgba(3, 5, 10, 0.78);
   backdrop-filter: blur(5px);
+}
+
+.project-node.preview-above .project-preview {
+  top: auto;
+  bottom: calc(100% + 14px);
+  transform: translate(var(--preview-x), -8px);
+}
+
+.project-node.preview-above:has(:focus-visible) .project-preview,
+.project-node.preview-above.is-selected .project-preview {
+  transform: translate(var(--preview-x), 0);
+}
+
+.project-node.preview-above .project-preview::before {
+  top: auto;
+  bottom: -14px;
 }
 
 .dialog-close {
