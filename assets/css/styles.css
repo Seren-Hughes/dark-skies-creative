@@ -808,8 +808,7 @@ h2#workHeading {
   transform: translate(-50%, -50%);
 }
 
-.project-node:hover,
-.project-node:focus-within,
+.project-node:has(:focus-visible),
 .project-node.is-selected {
   z-index: 3;
 }
@@ -833,18 +832,20 @@ h2#workHeading {
   box-shadow: 0 0 0 8px rgba(201, 168, 118, 0.09), 0 0 28px 9px rgba(201, 168, 118, 0.75);
 }
 
-.project-node:hover .project-star,
-.project-node:focus-within .project-star,
+.project-node:has(:focus-visible) .project-star,
 .project-node.is-selected .project-star {
-  outline: none;
   transform: scale(1.2);
   box-shadow: 0 0 0 8px rgba(238, 241, 248, 0.1), 0 0 30px 10px rgba(238, 241, 248, 0.8);
 }
 
-.project-node:hover .project-star.featured,
-.project-node:focus-within .project-star.featured,
+.project-node:has(:focus-visible) .project-star.featured,
 .project-node.is-selected .project-star.featured {
   box-shadow: 0 0 0 10px rgba(201, 168, 118, 0.14), 0 0 38px 14px rgba(201, 168, 118, 0.9);
+}
+
+.project-star:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .project-preview {
@@ -862,7 +863,8 @@ h2#workHeading {
   box-shadow: 0 16px 35px rgba(0, 0, 0, 0.3);
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, 8px);
+  --preview-x: -50%;
+  transform: translate(var(--preview-x), 8px);
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
@@ -875,12 +877,38 @@ h2#workHeading {
   height: 14px;
 }
 
-.project-node:hover .project-preview,
-.project-node:focus-within .project-preview,
+.project-node:has(:focus-visible) .project-preview,
 .project-node.is-selected .project-preview {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translate(var(--preview-x), 0);
   pointer-events: auto;
+}
+
+/* Hover only applies where a real pointer can hover, so touch taps don't leave previews stuck open. */
+@media (hover: hover) and (pointer: fine) {
+  .project-node:hover {
+    z-index: 3;
+  }
+
+  .project-node:hover .project-star {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 8px rgba(238, 241, 248, 0.1), 0 0 30px 10px rgba(238, 241, 248, 0.8);
+  }
+
+  .project-node:hover .project-star.featured {
+    box-shadow: 0 0 0 10px rgba(201, 168, 118, 0.14), 0 0 38px 14px rgba(201, 168, 118, 0.9);
+  }
+
+  .project-node:hover .project-preview {
+    opacity: 1;
+    transform: translate(var(--preview-x), 0);
+    pointer-events: auto;
+  }
+
+  /* Desktop previews close on pointer-out, so the explicit close control is touch-only. */
+  .preview-close {
+    display: none;
+  }
 }
 
 .project-preview-art,
@@ -927,6 +955,23 @@ h2#workHeading {
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.preview-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgba(238, 241, 248, 0.35);
+  border-radius: 50%;
+  color: var(--ink);
+  background: rgba(8, 11, 19, 0.6);
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .project-dialog {
@@ -1060,7 +1105,19 @@ h2#workHeading {
 
   .project-preview {
     top: calc(100% + 12px);
-    width: 190px;
+    width: min(190px, calc(100vw - 24px));
+  }
+
+  /* Edge stars align their preview to the star so it stays inside the viewport. */
+  .project-node.preview-left .project-preview {
+    left: 0;
+    --preview-x: 0;
+  }
+
+  .project-node.preview-right .project-preview {
+    left: auto;
+    right: 0;
+    --preview-x: 0;
   }
 
   .project-preview-art {
