@@ -5,6 +5,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dark Skies Creative</title>
+  <script>
+    /* Apply the saved sky before the page paints, so returning visitors do not see
+       a flash of the night sky. Keep the storage key in step with assets/js/theme.js. */
+    (function () {
+      try {
+        if (window.localStorage.getItem('dark-skies-theme') === 'dusk') {
+          document.documentElement.dataset.theme = 'dusk';
+        }
+      } catch (error) {
+        /* Storage can be unavailable (private browsing); the night sky is the default. */
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 

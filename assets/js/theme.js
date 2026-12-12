@@ -9,10 +9,17 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   themeToggle.addEventListener('click', () => {
-    if (document.documentElement.dataset.theme === 'dusk') {
-      delete document.documentElement.dataset.theme;
-    } else {
+    const dusk = document.documentElement.dataset.theme !== 'dusk';
+    if (dusk) {
       document.documentElement.dataset.theme = 'dusk';
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    // Remember the choice so the same sky is waiting on the next visit.
+    try {
+      window.localStorage.setItem('dark-skies-theme', dusk ? 'dusk' : 'night');
+    } catch (error) {
+      /* Storage unavailable — the sky still changes for this visit. */
     }
     syncToggle();
   });
