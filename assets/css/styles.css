@@ -406,8 +406,51 @@ html[data-theme='light'] .theme-toggle .icon-moon {
   display: block;
 }
 
+/* Tooltip names all three skies; the one in use is picked out in the accent.
+   Anchored to the button's left edge so it can never spill off the screen. */
+.theme-toggle-tooltip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  padding: 7px 10px;
+  border: 1px solid rgba(var(--ink-muted-rgb), 0.45);
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--ink-muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+html:not([data-theme]) .tip-night,
+html[data-theme='dusk'] .tip-dusk,
+html[data-theme='light'] .tip-light {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.theme-toggle:focus-visible .theme-toggle-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover only applies where a real pointer can hover, so touch taps don't stick the tooltip open. */
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover .theme-toggle-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .theme-toggle {
+  .theme-toggle,
+  .theme-toggle-tooltip {
     transition: none;
   }
 
