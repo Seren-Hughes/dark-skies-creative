@@ -294,7 +294,8 @@ body {
 
 /* ---------- Dusk sky toggle ---------- */
 /* Lives in the corner from the intro onwards — not in the nav, which is hidden
-   until the hero part-two transition. Fades in alongside the begin prompt. */
+   until the hero part-two transition. Fades in with the intro titles, once the
+   Eryri photo has faded, rather than sitting on the photo itself. */
 .theme-toggle {
   position: fixed;
   left: 20px;

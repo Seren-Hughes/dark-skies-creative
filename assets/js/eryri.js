@@ -24,13 +24,14 @@ window.addEventListener('DOMContentLoaded', () => {
   preloadImg.onload = preloadImg.onerror = () => {
     loadingState.classList.add('hidden');
     beginPrompt.classList.add('visible');
-    themeToggle.classList.add('visible');
   };
   preloadImg.src = 'assets/images/eryri-dark-skies.jpg';
 
   beginPrompt.addEventListener('click', () => {
     beginPrompt.classList.remove('visible');
     eryriImage.classList.add('fade-out');
+    // The toggle fades in with the titles, not over the Eryri photo.
+    setTimeout(() => themeToggle.classList.add('visible'), 1900);
     setTimeout(() => h1.classList.add('reveal'), 1900);
     setTimeout(() => h2.classList.add('reveal'), 4000);
     setTimeout(() => scrollPrompt.classList.add('reveal'), 5400);
