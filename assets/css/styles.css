@@ -57,7 +57,7 @@ html[data-theme='dusk'] {
   --silhouette-glow: rgb(255, 183, 120);
 }
 
-/* Light sky: the same sunset colours lifted, with dark text against them.
+/* Dawn sky (the light mode): the same sunset colours lifted, with dark text against them.
    Every text colour passes WCAG AA on each sky band it sits on. */
 html[data-theme='light'] {
   --sky-top: #93a5d4;
@@ -384,7 +384,7 @@ body {
   stroke-linejoin: round;
 }
 
-/* The icon shows the sky it switches to next: sunset at night, sun at dusk, moon in the light sky. */
+/* The icon shows the sky it switches to next: sunset at night, sun at dusk, moon at dawn. */
 .theme-toggle .icon-sun,
 .theme-toggle .icon-moon {
   display: none;
@@ -430,7 +430,7 @@ html[data-theme='light'] .theme-toggle .icon-moon {
 
 html:not([data-theme]) .tip-night,
 html[data-theme='dusk'] .tip-dusk,
-html[data-theme='light'] .tip-light {
+html[data-theme='light'] .tip-dawn {
   color: var(--accent);
   font-weight: 500;
 }
@@ -1587,10 +1587,7 @@ h2#contactHeading {
   outline-offset: 2px;
 }
 
-/* Reserve the widget's space so the form doesn't jump when it loads. */
-.cf-turnstile {
-  min-height: 65px;
-}
+/* The widget only appears if a challenge is needed, so it reserves no space in the form. */
 
 .form-submit {
   justify-self: start;

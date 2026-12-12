@@ -56,7 +56,7 @@
     <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M20 13.2A8 8 0 1 1 10.8 4 6.5 6.5 0 0 0 20 13.2Z"></path>
     </svg>
-    <span class="theme-toggle-tooltip" aria-hidden="true"><span class="tip-night">Night</span> · <span class="tip-dusk">Dusk</span> · <span class="tip-light">Light</span></span>
+    <span class="theme-toggle-tooltip" aria-hidden="true"><span class="tip-night">Night</span> · <span class="tip-dusk">Dusk</span> · <span class="tip-dawn">Dawn</span></span>
   </button>
 
   <!--Background elements for whole site-->
@@ -243,7 +243,8 @@
             <textarea id="contactMessage" name="message" rows="6" required></textarea>
           </div>
           <!-- Replace the test site key with the real Turnstile site key at deploy time. -->
-          <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-action="contact"></div>
+          <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-action="contact"
+            data-size="compact" data-appearance="interaction-only"></div>
           <button class="form-submit" type="submit">Send</button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>

@@ -5,7 +5,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const skies = ['night', 'dusk', 'light'];
   const nextLabel = {
     night: 'Switch to dusk sky',
-    dusk: 'Switch to light sky',
+    dusk: 'Switch to dawn sky',
     light: 'Switch to night sky'
   };
 
