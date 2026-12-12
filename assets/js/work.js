@@ -3,7 +3,6 @@ window.addEventListener('DOMContentLoaded', () => {
   const dialog = document.getElementById('projectDialog');
   const dialogClose = document.getElementById('dialogClose');
   const dialogPreview = document.getElementById('dialogPreview');
-  const dialogKicker = document.getElementById('dialogKicker');
   const dialogTitle = document.getElementById('dialogTitle');
   const dialogDescription = document.getElementById('dialogDescription');
   const dialogServices = document.getElementById('dialogServices');
@@ -15,55 +14,68 @@ window.addEventListener('DOMContentLoaded', () => {
   const projects = [
     {
       title: 'Peter Ward - Journalist & Author',
-      type: 'Website design',
       shortDescription: 'With bylines in The Atlantic, The Guardian, Wired and GQ, two published books, and media/speaking engagements, his portfolio needed to reflect his professional accomplishments and personal brand.',
-      description: 'Placeholder project description.',
-      services: 'Branding / Web design / Development',
+      descriptionIntro: "Designed to feel like an independent news publication rather than a conventional author website. Typography-led layouts, a restrained palette and sparing use of red create an editorial identity while keeping the focus on Peter's work.",
+      descriptionPlanning: 'Before development began, the direction was explored through wireframes and discussed with Peter. This helped confirm the structure, content hierarchy and overall feel before the site was built, ensuring the finished design matched his expectations.',
+      services: 'Visual Identity / Web design / Development',
       initials: '01',
+      image: 'assets/images/peter-ward-website-screenshot.png',
       x: 22,
       y: 24,
       featured: true,
-      url: '#'
+      url: 'https://peterwardwriter.com/'
     },
     {
       title: 'modmixx',
-      type: 'Music sharing platform',
-      shortDescription: 'modmixx',
+      shortDescription: 'modmixx is a portfolio project demonstrating a music sharing platform with social features and a clean, modern design.',
       description: 'Placeholder project description.',
-      services: 'Branding / Web design / Development',
+      services: 'Visual Identity / Web design / Development',
       initials: '02',
+      image: 'assets/images/modmixx-website-screenshot.png',
       x: 76,
       y: 27,
-      url: '#'
+      url: 'https://modmixx.tech/'
     },
     {
-      title: 'Project three',
-      type: 'Digital experience',
-      shortDescription: 'Clearer journeys through complex information.',
+      title: 'Eclipse Protocol',
+      shortDescription: 'Portfolio project demonstrating a clean, modern ecommerce platform selling digital products.',
       description: 'Placeholder project description.',
-      services: 'UX / Web design / Development',
+      services: 'UX / Ecommerce / Development',
       initials: '03',
+      image: 'assets/images/eclipse-protocol-website-screenshot.png',
       x: 39,
       y: 62,
-      url: '#'
+      url: 'https://eclipse-protocol-15d26c9e2a55.herokuapp.com/'
     },
     {
-      title: 'Project four',
-      type: 'Creative direction',
-      shortDescription: 'A distinctive point of view, made practical.',
+      title: 'Echoes of the Crystal Cave',
+      shortDescription: 'A portfolio project demonstrating creative interactive design and development skills through an immersive web experience.',
       description: 'Placeholder project description.',
-      services: 'Creative direction / Design',
+      services: 'Creative direction / Development / Design',
       initials: '04',
+      image: 'assets/images/echoes-of-the-crystal-cave-website-screenshot.png',
       x: 68,
       y: 58,
-      url: '#'
+      url: 'https://seren-hughes.github.io/crystal-cave/'
     }
   ];
 
   // Build the HTML shown beside a project star when it is hovered or selected.
   function previewMarkup(project) {
-    return `<span class="project-preview-art" aria-hidden="true">${project.initials}</span><button class="preview-close" type="button" aria-label="Close preview">&times;</button><h3>${project.title}</h3><p>${project.shortDescription}</p><button class="preview-link" type="button">View details <span aria-hidden="true">&#8599;</span></button>`;
-  }
+  return `
+    <img
+      class="project-preview-art"
+      src="${project.image}"
+      alt="${project.title}"
+    >
+    <button class="preview-close" type="button" aria-label="Close preview">&times;</button>
+    <h3>${project.title}</h3>
+    <p>${project.shortDescription}</p>
+    <button class="preview-link" type="button">
+      View details <span aria-hidden="true">&#8599;</span>
+    </button>
+  `;
+}
 
   // Draw the constellation lines that connect project stars.
   function renderConnections() {
@@ -185,13 +197,22 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // Copy the selected project's data into the dialog, then display it.
   function openProject(project) {
-    dialogPreview.textContent = project.initials;
-    dialogKicker.textContent = project.type;
+    dialogPreview.innerHTML = `
+  <img src="${project.image}" alt="${project.title}">`;
     dialogTitle.textContent = project.title;
-    dialogDescription.textContent = project.description;
+    if (project.descriptionIntro) {
+      dialogDescription.innerHTML = `
+        <p>${project.descriptionIntro}</p>
+        <p>${project.descriptionPlanning}</p>
+      `;
+    } else {
+      dialogDescription.textContent = project.description;
+    }
     dialogServices.textContent = project.services;
     dialogLink.href = project.url;
     dialog.showModal();
+    // Start each project at the top of the modal.
+    dialog.scrollTop = 0;
   }
 
   // Close the native HTML dialog element.
@@ -202,7 +223,14 @@ window.addEventListener('DOMContentLoaded', () => {
   // Close the dialog using its close button or by clicking its backdrop.
   dialogClose.addEventListener('click', closeProject);
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) closeProject();
+    if (event.target !== dialog) return;
+
+    // The modal has empty space inside its border, so only a click outside
+    // the dialog's box counts as a backdrop click.
+    const box = dialog.getBoundingClientRect();
+    const inside = event.clientX >= box.left && event.clientX <= box.right
+      && event.clientY >= box.top && event.clientY <= box.bottom;
+    if (!inside) closeProject();
   });
 
   // Escape provides a keyboard way to hide a selected touch-style preview.
