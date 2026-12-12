@@ -26,6 +26,7 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 
 <body class="intro-locked">
@@ -200,6 +201,80 @@
     </div>
   </section>
 
+  <section class="contact" id="contact" aria-labelledby="contactHeading">
+    <div class="contact-inner">
+
+      <h2 class="contact-label contact-item" id="contactHeading">Contact</h2>
+
+      <div class="contact-layout">
+        <div class="contact-details contact-item">
+          <p>
+            Have a project in mind, or just an idea? Tell me a little about what
+            you're making, who it's for, and any timescales you're working to.
+          </p>
+          <p>
+            I read everything myself and will reply in person — usually by email,
+            a video call or a phone call, whichever suits you best.
+          </p>
+          <p>
+            Prefer email? <a class="contact-email"
+              href="mailto:hello@darkskiescreative.co.uk">hello@darkskiescreative.co.uk</a>
+          </p>
+          <p>
+            You can also find me on <a class="contact-email" href="https://github.com/Seren-Hughes"
+              target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>.
+          </p>
+        </div>
+
+        <form class="contact-form contact-item" id="contactForm" action="/api/contact" method="post">
+          <p class="form-honeypot" aria-hidden="true">
+            <label>Company <input name="company" tabindex="-1" autocomplete="off"></label>
+          </p>
+          <div class="form-field">
+            <label for="contactName">Name</label>
+            <input id="contactName" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="contactEmail">Email</label>
+            <input id="contactEmail" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="form-field">
+            <label for="contactMessage">Your message</label>
+            <textarea id="contactMessage" name="message" rows="6" required></textarea>
+          </div>
+          <!-- Replace the test site key with the real Turnstile site key at deploy time. -->
+          <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-action="contact"></div>
+          <button class="form-submit" type="submit">Send</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <!--Silhouette of the mountains, matching the hero-->
+    <svg class="footer-silhouette" viewBox="0 0 1440 680" preserveAspectRatio="none" aria-hidden="true">
+      <path class="slope-far" d="M 109,472 L -1,530 V 679 H 1440 V 472 L 1326,530 L 1226,418 L 1101,530 L 990,459 L 862,551 L 746,439 L 638,530 L 548,439 L 438,530 L 338,459 L 230,563 L 110,472 Z"></path>
+      <path class="slope-near" d="M 185,570 L 0,637 V 680 H 1440 V 591 L 1321,556 L 1187,620 L 1029,546 L 913,620 L 764,546 L 628,591 L 483,521 L 325,620 L 185,570 Z"></path>
+    </svg>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">Dark Skies Creative</p>
+        <p><a href="mailto:hello@darkskiescreative.co.uk">hello@darkskiescreative.co.uk</a></p>
+        <p><a href="https://github.com/Seren-Hughes" target="_blank" rel="noopener">GitHub <span
+              aria-hidden="true">&#8599;</span></a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#resources">// Resources</a>
+        <a href="#about">// About</a>
+        <a href="#services">// Services</a>
+        <a href="#work">// Work</a>
+      </nav>
+    </div>
+    <p class="footer-copy">&copy; 2026 Dark Skies Creative. All rights reserved.</p>
+  </footer>
+
   <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
     <button class="dialog-close" id="dialogClose" type="button" aria-label="Close project details">&times;</button>
     <div class="dialog-content">
@@ -216,6 +291,7 @@
   <script src="assets/js/stars.js"></script>
   <script src="assets/js/work.js"></script>
   <script src="assets/js/theme.js"></script>
+  <script src="assets/js/contact.js"></script>
 </body>
 
 </html>

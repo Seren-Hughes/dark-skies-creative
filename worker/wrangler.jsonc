@@ -1,0 +1,20 @@
+{
+  // Contact form endpoint for darkskiescreative.co.uk.
+  // The TURNSTILE_SECRET_KEY secret is set separately at deploy time
+  // (wrangler secret put TURNSTILE_SECRET_KEY) — never commit it here.
+  "name": "dark-skies-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "darkskiescreative.co.uk/api/contact", "zone_name": "darkskiescreative.co.uk" }
+  ],
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["hello@darkskiescreative.co.uk"] }
+  ],
+  "vars": {
+    // Replace with the verified destination address (your own inbox) at deploy time.
+    "TO_ADDRESS": "you@example.com",
+    "TURNSTILE_HOSTNAMES": "darkskiescreative.co.uk,localhost"
+  }
+}

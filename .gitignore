@@ -1,6 +1,10 @@
 # Environment variables
 .env
 
+# Cloudflare Worker local secrets
+.dev.vars
+.dev.vars.*
+
 node_modules/
 jslintcache/
 

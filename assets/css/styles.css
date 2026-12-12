@@ -1492,6 +1492,212 @@ html[data-theme='light'] .project-node.is-selected .project-star {
 }
 
 
+/* ---------- Contact section ---------- */
+.contact {
+  position: relative;
+  z-index: 2;
+  padding: clamp(88px, 12vw, 140px) clamp(20px, 5vw, 64px) 0;
+}
+
+.contact-inner {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+}
+
+h2#contactHeading {
+  scroll-margin-top: var(--nav-offset);
+  margin: 0 0 0;
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+  margin-top: 36px;
+}
+
+.contact-details p {
+  max-width: 42ch;
+  margin: 0 0 20px;
+  color: var(--ink-muted);
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+.contact-email {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.contact-form {
+  display: grid;
+  gap: 18px;
+}
+
+/* Honeypot field: off-screen for people, in reach of bots. */
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+  margin: 0;
+}
+
+.form-field {
+  display: grid;
+  gap: 8px;
+}
+
+.form-field label {
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.form-field input,
+.form-field textarea {
+  padding: 12px 14px;
+  border: 1px solid rgba(var(--ink-muted-rgb), 0.45);
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 300;
+}
+
+.form-field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form-field input:focus-visible,
+.form-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Reserve the widget's space so the form doesn't jump when it loads. */
+.cf-turnstile {
+  min-height: 65px;
+}
+
+.form-submit {
+  justify-self: start;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--ink);
+  transition: background 0.3s, color 0.3s;
+}
+
+.form-submit:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--sky-top);
+}
+
+.form-submit:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.form-status {
+  min-height: 1.3em;
+  margin: 0;
+  color: var(--ink-muted);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.form-status.success {
+  color: var(--accent);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(64px, 10vw, 120px);
+}
+
+.footer-silhouette {
+  display: block;
+  width: 100%;
+  height: clamp(120px, 22vw, 240px);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px 48px;
+  padding: 8px clamp(20px, 5vw, 64px) 24px;
+}
+
+.footer-brand p {
+  margin: 0 0 10px;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  font-weight: 300;
+}
+
+.footer-name {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+}
+
+.footer-brand a,
+.footer-links a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-brand a:hover,
+.footer-links a:hover,
+.footer-brand a:focus-visible,
+.footer-links a:focus-visible {
+  color: var(--accent);
+}
+
+.footer-links a {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  font-weight: 300;
+}
+
+.footer-copy {
+  margin: 0;
+  padding: 0 20px 28px;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
 /* -------------------------------------------- */
 /* ---------- Responsive adjustments ---------- */
 /* -------------------------------------------- */
@@ -1521,6 +1727,10 @@ html[data-theme='light'] .project-node.is-selected .project-star {
   .service-row {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
   }
 }
 
