@@ -31,6 +31,39 @@
   --nav-offset: clamp(72px, 10vh, 112px);
 }
 
+/* Dusk sky: sunset colours at night-time contrast levels, with stars still showing at the top. */
+html[data-theme='dusk'] {
+  --sky-top: #26305c;
+  --sky-mid: #664170;
+  --sky-low: #dd8a5f;
+  --sky-top-rgb: 38, 48, 92;
+  --slope-far: #4a3a63;
+  --slope-near: #2a2140;
+  --star: #f6ecdd;
+  --star-rgb: 246, 236, 221;
+  --ink: #f6ecdd;
+  --ink-muted: #e3cdf0;
+  --ink-muted-rgb: 227, 205, 240;
+  --accent: #f0b45e;
+  --accent-rgb: 240, 180, 94;
+  --panel: rgba(34, 26, 48, 0.94);
+  --panel-translucent: rgba(34, 26, 48, 0.35);
+  --dialog-bg: #221a30;
+  --backdrop: rgba(20, 14, 32, 0.72);
+  --preview-gradient: linear-gradient(135deg, #4a3566, #221a30 70%);
+  --constellation-glow: rgba(246, 236, 221, 0.9);
+  --silhouette-glow: rgb(255, 183, 120);
+}
+
+/* Stars dim at dusk rather than vanishing — the field is only just fading at the top of the sky. */
+html[data-theme='dusk'] .stars {
+  opacity: 0.6;
+}
+
+html[data-theme='dusk'] .stars-lower.reveal {
+  opacity: 0.4;
+}
+
 * {
   box-sizing: border-box;
 }
