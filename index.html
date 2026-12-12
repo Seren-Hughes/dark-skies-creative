@@ -10,8 +10,9 @@
        a flash of the night sky. Keep the storage key in step with assets/js/theme.js. */
     (function () {
       try {
-        if (window.localStorage.getItem('dark-skies-theme') === 'dusk') {
-          document.documentElement.dataset.theme = 'dusk';
+        var savedTheme = window.localStorage.getItem('dark-skies-theme');
+        if (savedTheme === 'dusk' || savedTheme === 'light') {
+          document.documentElement.dataset.theme = savedTheme;
         }
       } catch (error) {
         /* Storage can be unavailable (private browsing); the night sky is the default. */
@@ -36,7 +37,11 @@
   </nav>
 
   <!--Dusk sky toggle: fades in with the intro and stays in the corner-->
-  <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dusk sky">
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dusk sky">
+    <svg class="icon-sunset" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 17a7 7 0 0 1 14 0"></path>
+      <path d="M12 8V5M5.5 10.5L3.8 8.8M18.5 10.5l1.7-1.7M2 17h20M7 21h10"></path>
+    </svg>
     <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="12" r="4"></circle>
       <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>

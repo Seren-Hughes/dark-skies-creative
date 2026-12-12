@@ -1,23 +1,34 @@
 window.addEventListener('DOMContentLoaded', () => {
   const themeToggle = document.getElementById('themeToggle');
 
-  // Keep the toggle's label and pressed state in step with the sky in use.
+  // The toggle cycles through the three skies: night, then dusk, then light.
+  const skies = ['night', 'dusk', 'light'];
+  const nextLabel = {
+    night: 'Switch to dusk sky',
+    dusk: 'Switch to light sky',
+    light: 'Switch to night sky'
+  };
+
+  function currentSky() {
+    const theme = document.documentElement.dataset.theme;
+    return skies.includes(theme) ? theme : 'night';
+  }
+
+  // The label names the sky the toggle switches to next, like the icon in the corner.
   function syncToggle() {
-    const dusk = document.documentElement.dataset.theme === 'dusk';
-    themeToggle.setAttribute('aria-pressed', String(dusk));
-    themeToggle.setAttribute('aria-label', dusk ? 'Switch to night sky' : 'Switch to dusk sky');
+    themeToggle.setAttribute('aria-label', nextLabel[currentSky()]);
   }
 
   themeToggle.addEventListener('click', () => {
-    const dusk = document.documentElement.dataset.theme !== 'dusk';
-    if (dusk) {
-      document.documentElement.dataset.theme = 'dusk';
-    } else {
+    const next = skies[(skies.indexOf(currentSky()) + 1) % skies.length];
+    if (next === 'night') {
       delete document.documentElement.dataset.theme;
+    } else {
+      document.documentElement.dataset.theme = next;
     }
     // Remember the choice so the same sky is waiting on the next visit.
     try {
-      window.localStorage.setItem('dark-skies-theme', dusk ? 'dusk' : 'night');
+      window.localStorage.setItem('dark-skies-theme', next);
     } catch (error) {
       /* Storage unavailable — the sky still changes for this visit. */
     }

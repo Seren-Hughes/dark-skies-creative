@@ -8,6 +8,7 @@
   --slope-near: #080d18;
   --star: #eef1f8;
   --ink: #e8ecf5;
+  --ink-rgb: 232, 236, 245;
   --ink-muted: #8fa3c9;
   --accent: #c9a876;
   /* RGB triplets for translucent versions of the sky colours above */
@@ -56,6 +57,33 @@ html[data-theme='dusk'] {
   --silhouette-glow: rgb(255, 183, 120);
 }
 
+/* Light sky: the same sunset colours lifted, with dark text against them.
+   Every text colour passes WCAG AA on each sky band it sits on. */
+html[data-theme='light'] {
+  --sky-top: #93a5d4;
+  --sky-mid: #c39bb4;
+  --sky-low: #eda068;
+  --sky-top-rgb: 147, 165, 212;
+  --slope-far: #6f6896;
+  --slope-near: #453d63;
+  --star: #fff8e7;
+  --star-rgb: 255, 248, 231;
+  --ink: #26223d;
+  --ink-rgb: 38, 34, 61;
+  --ink-muted: #35304e;
+  --ink-muted-rgb: 53, 48, 78;
+  --accent: #4a2e06;
+  --accent-rgb: 74, 46, 6;
+  --panel: rgba(250, 243, 232, 0.94);
+  --panel-translucent: rgba(250, 243, 232, 0.38);
+  --dialog-bg: #f8efe3;
+  --backdrop: rgba(43, 32, 54, 0.55);
+  --preview-gradient: linear-gradient(135deg, #cfc0d8, #8f86ad 70%);
+  --constellation-line: rgba(38, 34, 61, 0.55);
+  --constellation-glow: rgba(38, 34, 61, 0.35);
+  --silhouette-glow: rgb(255, 205, 160);
+}
+
 /* Stars dim at dusk rather than vanishing — the field is only just fading at the top of the sky. */
 html[data-theme='dusk'] .stars {
   opacity: 0.6;
@@ -63,6 +91,15 @@ html[data-theme='dusk'] .stars {
 
 html[data-theme='dusk'] .stars-lower.reveal {
   opacity: 0.4;
+}
+
+/* In the light sky only a hint of stars is left at the top. */
+html[data-theme='light'] .stars {
+  opacity: 0.55;
+}
+
+html[data-theme='light'] .stars-lower.reveal {
+  opacity: 0.35;
 }
 
 /* Registering the sky colours lets a theme change animate them instead of snapping.
@@ -338,16 +375,25 @@ body {
   stroke-linejoin: round;
 }
 
-/* Sun in the night sky (tap for dusk), moon at dusk (tap for night). */
+/* The icon shows the sky it switches to next: sunset at night, sun at dusk, moon in the light sky. */
+.theme-toggle .icon-sun,
 .theme-toggle .icon-moon {
   display: none;
 }
 
-html[data-theme='dusk'] .theme-toggle .icon-sun {
+html[data-theme='dusk'] .theme-toggle .icon-sunset {
   display: none;
 }
 
-html[data-theme='dusk'] .theme-toggle .icon-moon {
+html[data-theme='dusk'] .theme-toggle .icon-sun {
+  display: block;
+}
+
+html[data-theme='light'] .theme-toggle .icon-sunset {
+  display: none;
+}
+
+html[data-theme='light'] .theme-toggle .icon-moon {
   display: block;
 }
 
@@ -1089,6 +1135,26 @@ h2#workHeading {
 .project-star:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
+}
+
+/* Project stars need a darker halo to read against the light sky. */
+html[data-theme='light'] .project-star {
+  box-shadow: 0 0 0 5px rgba(var(--ink-rgb), 0.08), 0 0 18px 5px rgba(var(--ink-rgb), 0.35);
+}
+
+html[data-theme='light'] .project-star.featured {
+  box-shadow: 0 0 0 8px rgba(var(--accent-rgb), 0.15), 0 0 28px 9px rgba(var(--accent-rgb), 0.55);
+}
+
+html[data-theme='light'] .project-node:has(:focus-visible) .project-star,
+html[data-theme='light'] .project-node.is-selected .project-star {
+  box-shadow: 0 0 0 8px rgba(var(--ink-rgb), 0.12), 0 0 30px 10px rgba(var(--ink-rgb), 0.45);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme='light'] .project-node:hover .project-star {
+    box-shadow: 0 0 0 8px rgba(var(--ink-rgb), 0.12), 0 0 30px 10px rgba(var(--ink-rgb), 0.45);
+  }
 }
 
 .project-preview {
