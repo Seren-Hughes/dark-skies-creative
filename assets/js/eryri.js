@@ -20,23 +20,60 @@ window.addEventListener('DOMContentLoaded', () => {
   const themeToggle = document.getElementById('themeToggle');
 
   // ---------- Image preload + intro ---------- //
-  const preloadImg = new Image();
-  preloadImg.onload = preloadImg.onerror = () => {
-    loadingState.classList.add('hidden');
-    beginPrompt.classList.add('visible');
-  };
-  preloadImg.src = 'assets/images/eryri-dark-skies.jpg';
+  // How long a return visit skips the Eryri photo for (5 hours, stored in localStorage
+  // so closing the tab does not end it). Keep in step with the head script in index.html.
+  const introSessionMs = 5 * 60 * 60 * 1000;
 
-  beginPrompt.addEventListener('click', () => {
-    beginPrompt.classList.remove('visible');
-    eryriImage.classList.add('fade-out');
-    // The toggle fades in with the titles, not over the Eryri photo.
-    setTimeout(() => themeToggle.classList.add('visible'), 1900);
-    setTimeout(() => h1.classList.add('reveal'), 1900);
-    setTimeout(() => h2.classList.add('reveal'), 4000);
-    setTimeout(() => scrollPrompt.classList.add('reveal'), 5400);
-    setTimeout(() => document.body.classList.remove('intro-locked'), 6000);
-  }, { once: true });
+  function hasSeenIntro() {
+    try {
+      const seenAt = window.localStorage.getItem('dark-skies-intro-seen-at');
+      return !!seenAt && Date.now() - Number(seenAt) < introSessionMs;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function rememberIntro() {
+    try {
+      window.localStorage.setItem('dark-skies-intro-seen-at', String(Date.now()));
+    } catch (error) {
+      /* Storage unavailable — the photo simply shows again next visit. */
+    }
+  }
+
+  if (hasSeenIntro()) {
+    // Return visit: no photo, no tap-to-begin — but the scroll lock stays held until
+    // the title reveals have finished, so scrolling mid-reveal cannot jump the hero
+    // transition in early. The head script has already hidden the photo before paint
+    // (html.intro-seen); the inline display settings cover any timing difference.
+    eryriImage.style.display = 'none';
+    loadingState.style.display = 'none';
+    beginPrompt.style.display = 'none';
+    setTimeout(() => themeToggle.classList.add('visible'), 150);
+    setTimeout(() => h1.classList.add('reveal'), 150);
+    setTimeout(() => h2.classList.add('reveal'), 600);
+    setTimeout(() => scrollPrompt.classList.add('reveal'), 1100);
+    setTimeout(() => document.body.classList.remove('intro-locked'), 2000);
+  } else {
+    const preloadImg = new Image();
+    preloadImg.onload = preloadImg.onerror = () => {
+      loadingState.classList.add('hidden');
+      beginPrompt.classList.add('visible');
+    };
+    preloadImg.src = 'assets/images/eryri-dark-skies.jpg';
+
+    beginPrompt.addEventListener('click', () => {
+      rememberIntro();
+      beginPrompt.classList.remove('visible');
+      eryriImage.classList.add('fade-out');
+      // The toggle fades in with the titles, not over the Eryri photo.
+      setTimeout(() => themeToggle.classList.add('visible'), 1900);
+      setTimeout(() => h1.classList.add('reveal'), 1900);
+      setTimeout(() => h2.classList.add('reveal'), 4000);
+      setTimeout(() => scrollPrompt.classList.add('reveal'), 5400);
+      setTimeout(() => document.body.classList.remove('intro-locked'), 6000);
+    }, { once: true });
+  }
 
   // ---------- Lower starfield ----------//
   function buildLowerStars() {

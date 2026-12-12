@@ -7,15 +7,21 @@
   <title>Dark Skies Creative</title>
   <script>
     /* Apply the saved sky before the page paints, so returning visitors do not see
-       a flash of the night sky. Keep the storage key in step with assets/js/theme.js. */
+       a flash of the night sky. Likewise, a return visit within five hours is marked
+       here so the Eryri photo never flashes up. Keep the storage keys and timings in
+       step with assets/js/theme.js and assets/js/eryri.js. */
     (function () {
       try {
         var savedTheme = window.localStorage.getItem('dark-skies-theme');
         if (savedTheme === 'dusk' || savedTheme === 'light') {
           document.documentElement.dataset.theme = savedTheme;
         }
+        var seenAt = window.localStorage.getItem('dark-skies-intro-seen-at');
+        if (seenAt && Date.now() - Number(seenAt) < 5 * 60 * 60 * 1000) {
+          document.documentElement.classList.add('intro-seen');
+        }
       } catch (error) {
-        /* Storage can be unavailable (private browsing); the night sky is the default. */
+        /* Storage can be unavailable (private browsing); the night sky and full intro are the defaults. */
       }
     })();
   </script>

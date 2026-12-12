@@ -241,6 +241,15 @@ body.transition-locked {
   overflow: hidden;
 }
 
+/* Return visits within five hours skip the Eryri photo — the head script adds
+   this class before paint. The scroll lock above still applies until eryri.js lifts it
+   once the hero titles have revealed, so nothing jumps mid-animation. */
+html.intro-seen .loading-state,
+html.intro-seen .eryri-image,
+html.intro-seen .begin-prompt {
+  display: none;
+}
+
 /* ---------- Main body ---------- */
 body {
   margin: 0;
