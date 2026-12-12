@@ -10,6 +10,20 @@
   --ink: #e8ecf5;
   --ink-muted: #8fa3c9;
   --accent: #c9a876;
+  /* RGB triplets for translucent versions of the sky colours above */
+  --sky-top-rgb: 8, 11, 19;
+  --star-rgb: 238, 241, 248;
+  --ink-muted-rgb: 143, 163, 201;
+  --accent-rgb: 201, 168, 118;
+  /* Panels that sit over the sky (nav, services list, project previews, dialog) */
+  --panel: rgba(18, 25, 42, 0.94);
+  --panel-translucent: rgba(8, 11, 19, 0.25);
+  --dialog-bg: #111827;
+  --backdrop: rgba(3, 5, 10, 0.78);
+  --preview-gradient: linear-gradient(135deg, #283653, #111827 70%);
+  --constellation-line: rgba(var(--star-rgb), 0.7);
+  --constellation-glow: rgba(251, 252, 253, 0.968);
+  --silhouette-glow: rgb(221, 237, 249);
   /* how far the sky travels; increase for a bigger move */
   --star-shift: 12svh;
   /* paddings for scroll snap sections */
@@ -233,7 +247,7 @@ body {
 }
 
 .star.bright {
-  box-shadow: 0 0 10px 0 rgba(238, 241, 248, 0.6);
+  box-shadow: 0 0 10px 0 rgba(var(--star-rgb), 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -272,7 +286,7 @@ body {
   height: 80%;
   min-height: 200px;
   z-index: 2;
-  filter: drop-shadow(0 90px 30px rgb(221, 237, 249));
+  filter: drop-shadow(0 90px 30px var(--silhouette-glow));
   transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
@@ -559,10 +573,10 @@ h3 {
   justify-content: space-between;
   gap: 24px;
   padding: 20px clamp(20px, 4vw, 56px);
-  background: rgba(8, 11, 19, 0.25);
+  background: var(--panel-translucent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(143, 163, 201, 0.18);
+  border-bottom: 1px solid rgba(var(--ink-muted-rgb), 0.18);
   transform: translateY(-100%);
   visibility: hidden;
   transition:
@@ -667,7 +681,7 @@ h3 {
   margin: 0;
   padding: 0;
   counter-reset: service;
-  background: rgba(8, 11, 19, 0.25);
+  background: var(--panel-translucent);
   backdrop-filter: blur(2px);
   border-radius: 9px;
 }
@@ -683,7 +697,7 @@ h3 {
 }
 
 .service-row+.service-row {
-  border-top: 1px solid rgba(201, 168, 118, 0.22);
+  border-top: 1px solid rgba(var(--accent-rgb), 0.22);
 }
 
 .services .service-row h3 {
@@ -798,12 +812,12 @@ h2#workHeading {
 }
 
 .constellation-lines line {
-  stroke: rgba(238, 241, 248, 0.7);
+  stroke: var(--constellation-line);
   stroke-width: 0.1;
   stroke-linejoin: round;
   stroke-linecap: round;
   stroke-dasharray: 0.02 0.5;
-  filter: drop-shadow(0px 0px 1px rgba(251, 252, 253, 0.968));
+  filter: drop-shadow(0px 0px 1px var(--constellation-glow));
 }
 
 .project-node {
@@ -827,7 +841,7 @@ h2#workHeading {
   border: 0;
   border-radius: 50%;
   background: var(--star);
-  box-shadow: 0 0 0 5px rgba(238, 241, 248, 0.05), 0 0 18px 5px rgba(238, 241, 248, 0.55);
+  box-shadow: 0 0 0 5px rgba(var(--star-rgb), 0.05), 0 0 18px 5px rgba(var(--star-rgb), 0.55);
   cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -835,18 +849,18 @@ h2#workHeading {
 .project-star.featured {
   width: 34px;
   height: 34px;
-  box-shadow: 0 0 0 8px rgba(201, 168, 118, 0.09), 0 0 28px 9px rgba(201, 168, 118, 0.75);
+  box-shadow: 0 0 0 8px rgba(var(--accent-rgb), 0.09), 0 0 28px 9px rgba(var(--accent-rgb), 0.75);
 }
 
 .project-node:has(:focus-visible) .project-star,
 .project-node.is-selected .project-star {
   transform: scale(1.2);
-  box-shadow: 0 0 0 8px rgba(238, 241, 248, 0.1), 0 0 30px 10px rgba(238, 241, 248, 0.8);
+  box-shadow: 0 0 0 8px rgba(var(--star-rgb), 0.1), 0 0 30px 10px rgba(var(--star-rgb), 0.8);
 }
 
 .project-node:has(:focus-visible) .project-star.featured,
 .project-node.is-selected .project-star.featured {
-  box-shadow: 0 0 0 10px rgba(201, 168, 118, 0.14), 0 0 38px 14px rgba(201, 168, 118, 0.9);
+  box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0.14), 0 0 38px 14px rgba(var(--accent-rgb), 0.9);
 }
 
 .project-star:focus-visible {
@@ -863,8 +877,8 @@ h2#workHeading {
   padding: 14px;
   color: var(--ink);
   text-align: left;
-  background: rgba(18, 25, 42, 0.94);
-  border: 1px solid rgba(143, 163, 201, 0.5);
+  background: var(--panel);
+  border: 1px solid rgba(var(--ink-muted-rgb), 0.5);
   border-radius: 7px;
   box-shadow: 0 16px 35px rgba(0, 0, 0, 0.3);
   opacity: 0;
@@ -898,11 +912,11 @@ h2#workHeading {
 
   .project-node:hover .project-star {
     transform: scale(1.2);
-    box-shadow: 0 0 0 8px rgba(238, 241, 248, 0.1), 0 0 30px 10px rgba(238, 241, 248, 0.8);
+    box-shadow: 0 0 0 8px rgba(var(--star-rgb), 0.1), 0 0 30px 10px rgba(var(--star-rgb), 0.8);
   }
 
   .project-node:hover .project-star.featured {
-    box-shadow: 0 0 0 10px rgba(201, 168, 118, 0.14), 0 0 38px 14px rgba(201, 168, 118, 0.9);
+    box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0.14), 0 0 38px 14px rgba(var(--accent-rgb), 0.9);
   }
 
   .project-node:hover .project-preview {
@@ -925,9 +939,9 @@ h2#workHeading {
 .dialog-preview {
   display: grid;
   place-items: center;
-  color: rgba(238, 241, 248, 0.8);
-  background: linear-gradient(135deg, #283653, #111827 70%);
-  border: 1px solid rgba(238, 241, 248, 0.2);
+  color: rgba(var(--star-rgb), 0.8);
+  background: var(--preview-gradient);
+  border: 1px solid rgba(var(--star-rgb), 0.2);
 }
 
 .project-preview-art {
@@ -936,7 +950,7 @@ h2#workHeading {
   height: 110px;
   margin-bottom: 12px;
   object-fit: cover;
-  border: 1px solid rgba(238, 241, 248, 0.2);
+  border: 1px solid rgba(var(--star-rgb), 0.2);
 }
 
 .project-preview h3,
@@ -976,10 +990,10 @@ h2#workHeading {
   width: 26px;
   height: 26px;
   padding: 0;
-  border: 1px solid rgba(238, 241, 248, 0.35);
+  border: 1px solid rgba(var(--star-rgb), 0.35);
   border-radius: 50%;
   color: var(--ink);
-  background: rgba(8, 11, 19, 0.6);
+  background: rgba(var(--sky-top-rgb), 0.6);
   font: inherit;
   font-size: 1.1rem;
   line-height: 1;
@@ -993,8 +1007,8 @@ h2#workHeading {
   height: min(960px, calc(100dvh - 48px));
   padding: 0;
   color: var(--ink);
-  background: #111827;
-  border: 1px solid rgba(143, 163, 201, 0.6);
+  background: var(--dialog-bg);
+  border: 1px solid rgba(var(--ink-muted-rgb), 0.6);
   border-radius: 9px;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
   overflow-x: hidden;
@@ -1009,7 +1023,7 @@ h2#workHeading {
 
 
 .project-dialog::backdrop {
-  background: rgba(3, 5, 10, 0.78);
+  background: var(--backdrop);
   backdrop-filter: blur(5px);
 }
 
@@ -1038,10 +1052,10 @@ h2#workHeading {
   height: 34px;
   /* Sits above the title without adding to the layout height. */
   margin: 14px 16px -48px auto;
-  border: 1px solid rgba(238, 241, 248, 0.35);
+  border: 1px solid rgba(var(--star-rgb), 0.35);
   border-radius: 50%;
   color: var(--ink);
-  background: rgba(8, 11, 19, 0.55);
+  background: rgba(var(--sky-top-rgb), 0.55);
   font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
