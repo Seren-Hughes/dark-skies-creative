@@ -17,12 +17,14 @@ window.addEventListener('DOMContentLoaded', () => {
   const ptP = heroPartTwo.querySelector('p');
   const ptButtons = heroPartTwo.querySelector('.hero-buttons');
   const siteNav = document.getElementById('siteNav');
+  const themeToggle = document.getElementById('themeToggle');
 
   // ---------- Image preload + intro ---------- //
   const preloadImg = new Image();
   preloadImg.onload = preloadImg.onerror = () => {
     loadingState.classList.add('hidden');
     beginPrompt.classList.add('visible');
+    themeToggle.classList.add('visible');
   };
   preloadImg.src = 'assets/images/eryri-dark-skies.jpg';
 

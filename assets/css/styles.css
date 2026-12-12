@@ -51,6 +51,7 @@ html[data-theme='dusk'] {
   --dialog-bg: #221a30;
   --backdrop: rgba(20, 14, 32, 0.72);
   --preview-gradient: linear-gradient(135deg, #4a3566, #221a30 70%);
+  --constellation-line: rgba(246, 236, 221, 0.7);
   --constellation-glow: rgba(246, 236, 221, 0.9);
   --silhouette-glow: rgb(255, 183, 120);
 }
@@ -62,6 +63,125 @@ html[data-theme='dusk'] .stars {
 
 html[data-theme='dusk'] .stars-lower.reveal {
   opacity: 0.4;
+}
+
+/* Registering the sky colours lets a theme change animate them instead of snapping.
+   Browsers without @property simply switch instantly, as before. */
+@property --sky-top {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #080b13;
+}
+
+@property --sky-mid {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0f172a;
+}
+
+@property --sky-low {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1c2846;
+}
+
+@property --slope-far {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0c1121;
+}
+
+@property --slope-near {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #080d18;
+}
+
+@property --star {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #eef1f8;
+}
+
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e8ecf5;
+}
+
+@property --ink-muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #8fa3c9;
+}
+
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c9a876;
+}
+
+@property --panel {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(18, 25, 42, 0.94);
+}
+
+@property --panel-translucent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(8, 11, 19, 0.25);
+}
+
+@property --dialog-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #111827;
+}
+
+@property --backdrop {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(3, 5, 10, 0.78);
+}
+
+@property --constellation-line {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(238, 241, 248, 0.7);
+}
+
+@property --constellation-glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(251, 252, 253, 0.968);
+}
+
+@property --silhouette-glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(221, 237, 249);
+}
+
+/* The sky morphs between themes over the same slow rhythm as the rest of the site. */
+html {
+  transition:
+    --sky-top 0.8s ease-in-out,
+    --sky-mid 0.8s ease-in-out,
+    --sky-low 0.8s ease-in-out,
+    --slope-far 0.8s ease-in-out,
+    --slope-near 0.8s ease-in-out,
+    --star 0.8s ease-in-out,
+    --ink 0.8s ease-in-out,
+    --ink-muted 0.8s ease-in-out,
+    --accent 0.8s ease-in-out,
+    --panel 0.8s ease-in-out,
+    --panel-translucent 0.8s ease-in-out,
+    --dialog-bg 0.8s ease-in-out,
+    --backdrop 0.8s ease-in-out,
+    --constellation-line 0.8s ease-in-out,
+    --constellation-glow 0.8s ease-in-out,
+    --silhouette-glow 0.8s ease-in-out;
 }
 
 * {
@@ -169,6 +289,75 @@ body {
 
   50% {
     opacity: 1;
+  }
+}
+
+/* ---------- Dusk sky toggle ---------- */
+/* Lives in the corner from the intro onwards — not in the nav, which is hidden
+   until the hero part-two transition. Fades in alongside the begin prompt. */
+.theme-toggle {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(var(--ink-muted-rgb), 0.45);
+  border-radius: 50%;
+  background: rgba(var(--sky-top-rgb), 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.theme-toggle.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Sun in the night sky (tap for dusk), moon at dusk (tap for night). */
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+html[data-theme='dusk'] .theme-toggle .icon-sun {
+  display: none;
+}
+
+html[data-theme='dusk'] .theme-toggle .icon-moon {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle {
+    transition: none;
+  }
+
+  /* No slow morph between skies either — the switch is instant. */
+  html {
+    transition: none;
   }
 }
 

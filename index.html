@@ -22,6 +22,17 @@
     </ul>
   </nav>
 
+  <!--Dusk sky toggle: fades in with the intro and stays in the corner-->
+  <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dusk sky">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 13.2A8 8 0 1 1 10.8 4 6.5 6.5 0 0 0 20 13.2Z"></path>
+    </svg>
+  </button>
+
   <!--Background elements for whole site-->
   <div class="hero-gradient" id="heroGradient"></div>
   <div class="stars" id="stars" aria-hidden="true"></div>
@@ -179,6 +190,7 @@
   <script src="assets/js/eryri.js"></script>
   <script src="assets/js/stars.js"></script>
   <script src="assets/js/work.js"></script>
+  <script src="assets/js/theme.js"></script>
 </body>
 
 </html>
