@@ -1640,6 +1640,12 @@ h2#contactHeading {
   height: clamp(120px, 22vw, 240px);
 }
 
+/* Below the silhouette the footer sits on the near slope colour, so the closest
+   mountain runs straight into it without a seam. */
+.footer-bottom {
+  background: var(--slope-near);
+}
+
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
@@ -1693,6 +1699,21 @@ h2#contactHeading {
   font-weight: 300;
   letter-spacing: 0.06em;
   text-align: center;
+}
+
+/* At dawn the footer background is the dark near slope, so its text needs the pale star colour to read. */
+html[data-theme='light'] .footer-brand p,
+html[data-theme='light'] .footer-brand a,
+html[data-theme='light'] .footer-links a,
+html[data-theme='light'] .footer-copy {
+  color: var(--star);
+}
+
+html[data-theme='light'] .footer-brand a:hover,
+html[data-theme='light'] .footer-links a:hover,
+html[data-theme='light'] .footer-brand a:focus-visible,
+html[data-theme='light'] .footer-links a:focus-visible {
+  color: var(--sky-low);
 }
 
 /* -------------------------------------------- */
