@@ -1807,6 +1807,163 @@ html[data-theme='light'] .footer-links a:focus-visible {
   color: var(--sky-low);
 }
 
+/* ---------- Resources section ---------- */
+.resources {
+  position: relative;
+  z-index: 2;
+  padding: clamp(88px, 12vw, 140px) clamp(20px, 5vw, 64px) 0;
+}
+
+.resources-inner {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+}
+
+h2#resourcesHeading {
+  scroll-snap-align: start;
+  scroll-margin-top: var(--nav-offset);
+  margin: 0 0 0;
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.resource-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.resource-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid rgba(var(--ink-muted-rgb), 0.35);
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.resource-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.resource-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.resource-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.resource-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.resource-read {
+  margin-top: auto;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- Resource articles ---------- */
+.article {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: clamp(120px, 18vh, 170px) 20px 72px;
+}
+
+.article-kicker {
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.article h1 {
+  margin: 0 0 30px;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  opacity: 1;
+  transform: none;
+}
+
+.article h2 {
+  margin: 38px 0 14px;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.article h3 {
+  margin: 26px 0 8px;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.article p {
+  margin: 0 0 20px;
+  color: var(--ink-muted);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.article strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.article-back {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(var(--ink-muted-rgb), 0.3);
+}
+
+.article-back a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
 /* ---------- 404 page ---------- */
 .not-found {
   display: flex;
@@ -1847,7 +2004,8 @@ html[data-theme='light'] .footer-links a:focus-visible {
 }
 
 /* Lift the silhouette above the fixed sky layers, as the footer does. */
-.not-found .footer-silhouette {
+.not-found .footer-silhouette,
+.article-page .footer-silhouette {
   position: relative;
   z-index: 2;
 }
@@ -1888,7 +2046,8 @@ html[data-theme='light'] .footer-links a:focus-visible {
 
   h2#workHeading,
   h2#aboutHeading,
-  h2#contactHeading {
+  h2#contactHeading,
+  h2#resourcesHeading {
     scroll-margin-top: 112px;
   }.services {
     align-items: flex-start;
@@ -1949,6 +2108,10 @@ html[data-theme='light'] .footer-links a:focus-visible {
 
 /* Keep the stacked layout comfortable on smaller screens. */
 @media (max-width: 800px) {
+  .resource-cards {
+    grid-template-columns: 1fr;
+  }
+
   .project-dialog {
     width: calc(100vw - 24px);
     height: calc(100dvh - 24px);

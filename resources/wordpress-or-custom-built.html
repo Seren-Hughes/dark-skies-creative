@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="WordPress or fully custom-built? An honest guide to which approach fits your project, budget and how hands-on you want to be." />
+  <meta name="theme-color" content="#080b13" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
+  <title>WordPress or custom-built — which do you need? — Dark Skies Creative</title>
+  <script>
+    /* Apply the saved sky before the page paints, as on the home page.
+       Keep the storage key in step with index.html and assets/js/theme.js. */
+    (function () {
+      try {
+        var savedTheme = window.localStorage.getItem('dark-skies-theme');
+        if (savedTheme === 'dusk' || savedTheme === 'light') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        /* Storage can be unavailable (private browsing); the night sky is the default. */
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+
+<body class="article-page">
+
+  <!--Navigation-->
+  <nav class="site-nav visible" id="siteNav" aria-label="Main">
+    <a class="nav-brand" href="/#hero">Dark Skies Creative</a>
+    <ul class="nav-links">
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a href="/#resources">Resources</a></li>
+    </ul>
+  </nav>
+
+  <!--Sky toggle, as on the home page-->
+  <button class="theme-toggle visible" id="themeToggle" type="button" aria-label="Switch to dusk sky">
+    <svg class="icon-sunset" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 17a7 7 0 0 1 14 0"></path>
+      <path d="M12 8V5M5.5 10.5L3.8 8.8M18.5 10.5l1.7-1.7M2 17h20M7 21h10"></path>
+    </svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 13.2A8 8 0 1 1 10.8 4 6.5 6.5 0 0 0 20 13.2Z"></path>
+    </svg>
+    <span class="theme-toggle-tooltip" aria-hidden="true"><span class="tip-night">Night</span> · <span class="tip-dusk">Dusk</span> · <span class="tip-dawn">Dawn</span></span>
+  </button>
+
+  <!--Background elements, as on the home page-->
+  <div class="hero-gradient" id="heroGradient"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+
+  <main class="article">
+    <p class="article-kicker">Resources</p>
+    <h1>WordPress or custom-built — which do you need?</h1>
+
+    <p>
+      This comes up in almost every first conversation, and there's no single right answer —
+      just the right answer for what you're trying to do.
+    </p>
+
+    <h2>WordPress, in short</h2>
+    <p>
+      A flexible, widely-used platform that lets you (or me, on your behalf) build a site
+      using pre-made building blocks, then edit and update it yourself afterward — text,
+      images, new pages — without needing to know how to code. WordPress itself is free and
+      open-source — the costs come from hosting, and from the platform you choose to run it
+      through.
+    </p>
+    <p>
+      <strong>Good for:</strong> people who want to make regular changes themselves,
+      content-heavy sites, and projects with a fairly standard structure — a portfolio, a
+      small business site, a blog.
+    </p>
+
+    <h3>A word on WordPress subscriptions</h3>
+    <p>
+      Managed WordPress plans (like WordPress.com) bundle hosting, a domain, and support into
+      one monthly or annual price — genuinely convenient, and the right fit for some projects.
+      But it's worth knowing: the lowest advertised prices are often first-year or prepaid
+      rates, and things like a free domain or free email can be a year-one bonus only, with
+      the real cost landing at renewal. It's also worth knowing the entry-level tier is fairly
+      limited — you can edit content and make small styling tweaks, but real flexibility
+      (custom plugins, full design control) usually means stepping up to a noticeably pricier
+      plan. None of this makes these plans bad value — it's just worth going in with clear
+      eyes on what a given price tier actually gets you, both now and at renewal.
+    </p>
+
+    <h2>Custom-built, in short</h2>
+    <p>
+      A site coded from scratch, built specifically around exactly what you need — no unused
+      features, no working around someone else's template limitations.
+    </p>
+    <p>
+      <strong>Good for:</strong> sites with unusual layouts or interactions a template can't
+      easily do, projects where performance and loading speed really matter, and businesses
+      planning to scale into something more complex over time.
+    </p>
+
+    <h2>The trade-off, honestly</h2>
+    <p>
+      WordPress is often quicker to launch and puts editing in your hands from day one.
+      Custom-built usually costs more upfront and takes a little longer, but gives you more
+      flexibility with no compromises down the line — and depending on how it's built and
+      hosted, it isn't automatically more expensive to run month-to-month either.
+    </p>
+    <p>
+      Neither is the “proper” choice. Plenty of excellent, professional websites run on
+      WordPress. Plenty of businesses genuinely don't need custom code. The right choice
+      depends on your budget, how hands-on you want to be afterward, and what your site
+      actually needs to do — which is exactly the kind of thing worth a conversation before
+      deciding either way.
+    </p>
+
+    <h2>On standing out</h2>
+    <p>
+      Site builders like Wix and Squarespace, and now AI website generators, have made it
+      easier than ever to get something online quickly — genuinely useful for a lot of people.
+      But they also work from the same pool of templates as everyone else using that platform,
+      however talented the designers behind those templates are. Design trends come and go,
+      but something built specifically around you — your work, your voice, your brand —
+      doesn't date the same way a template does, and it tends to leave more of an impression.
+      That's not a knock on those platforms; they're a good fit for plenty of projects. It's
+      just a different kind of value: quick and familiar versus considered and distinct.
+    </p>
+
+    <p class="article-back">
+      <a href="/#resources">&larr; All resources</a> · <a href="/#contact">Start a project</a>
+    </p>
+  </main>
+
+  <!--Silhouette of the mountains, matching the hero-->
+  <svg class="footer-silhouette" viewBox="0 0 1440 680" preserveAspectRatio="none" aria-hidden="true">
+    <path class="slope-far" d="M 109,472 L -1,530 V 679 H 1440 V 472 L 1326,530 L 1226,418 L 1101,530 L 990,459 L 862,551 L 746,439 L 638,530 L 548,439 L 438,530 L 338,459 L 230,563 L 110,472 Z"></path>
+    <path class="slope-near" d="M 185,570 L 0,637 V 680 H 1440 V 591 L 1321,556 L 1187,620 L 1029,546 L 913,620 L 764,546 L 628,591 L 483,521 L 325,620 L 185,570 Z"></path>
+  </svg>
+
+  <script src="/assets/js/stars.js"></script>
+  <script src="/assets/js/theme.js"></script>
+</body>
+
+</html>
