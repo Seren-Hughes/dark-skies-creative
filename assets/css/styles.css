@@ -844,7 +844,8 @@ h3 {
 
 /* Anchors styled as buttons, as the hero buttons were. */
 .hero-buttons .see-work,
-.hero-buttons .start-project {
+.hero-buttons .start-project,
+.return-home {
   display: inline-block;
   text-align: center;
   text-decoration: none;
@@ -870,7 +871,8 @@ h3 {
   color: var(--sky-top);
 }
 
-.hero-buttons .start-project {
+.hero-buttons .start-project,
+.return-home {
   font-family: 'Inter', sans-serif;
   font-weight: 400;
   font-size: 13px;
@@ -885,13 +887,15 @@ h3 {
   transition: background 0.3s, color 0.3s;
 }
 
-.hero-buttons .start-project:hover {
+.hero-buttons .start-project:hover,
+.return-home:hover {
   background: var(--accent);
   color: var(--sky-top);
 }
 
 .hero-buttons .see-work:focus-visible,
-.hero-buttons .start-project:focus-visible {
+.hero-buttons .start-project:focus-visible,
+.return-home:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -1796,6 +1800,59 @@ html[data-theme='light'] .footer-links a:hover,
 html[data-theme='light'] .footer-brand a:focus-visible,
 html[data-theme='light'] .footer-links a:focus-visible {
   color: var(--sky-low);
+}
+
+/* ---------- 404 page ---------- */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.not-found-main {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 24px;
+  padding: 96px 20px 32px;
+  text-align: center;
+}
+
+.constellation-404 {
+  display: block;
+  width: min(600px, 86vw);
+  height: auto;
+}
+
+.nf-lines {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.5 7;
+  opacity: 0.7;
+}
+
+.nf-stars circle {
+  fill: var(--star);
+  filter: drop-shadow(0 0 6px rgba(var(--star-rgb), 0.8));
+}
+
+/* Lift the silhouette above the fixed sky layers, as the footer does. */
+.not-found .footer-silhouette {
+  position: relative;
+  z-index: 2;
+}
+
+.not-found-message {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--ink-muted);
+  font-weight: 300;
+  line-height: 1.65;
 }
 
 /* -------------------------------------------- */
