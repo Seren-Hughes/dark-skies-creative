@@ -1,5 +1,18 @@
 window.addEventListener('DOMContentLoaded', () => {
-  window.scrollTo(0, 0);
+  // Deep links (for example, back from a resource post) keep their fragment;
+  // only a plain landing starts at the top.
+  const hashTarget = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+  if (!hashTarget) window.scrollTo(0, 0);
+
+  // Deep landings arrive at their section once the lock lifts, and enter part two
+  // straight away — otherwise the nav, which only appears in that transition, never shows.
+  function liftIntroLock() {
+    document.body.classList.remove('intro-locked');
+    if (hashTarget) {
+      hashTarget.scrollIntoView();
+      if (hashTarget.id !== 'hero') enterPartTwoNow();
+    }
+  }
 
   const loadingState = document.getElementById('loadingState');
   const eryriImage = document.getElementById('eryriImage');
@@ -18,6 +31,32 @@ window.addEventListener('DOMContentLoaded', () => {
   const ptButtons = heroPartTwo.querySelector('.hero-buttons');
   const siteNav = document.getElementById('siteNav');
   const themeToggle = document.getElementById('themeToggle');
+
+  const transitionTimers = new Set();
+
+  function scheduleTransition(callback, delay, instant = false) {
+    if (instant) {
+      callback();
+      return;
+    }
+    const timer = setTimeout(() => {
+      transitionTimers.delete(timer);
+      callback();
+    }, delay);
+
+    transitionTimers.add(timer);
+  }
+
+  function cancelTransitionTimers() {
+    transitionTimers.forEach(clearTimeout);
+    transitionTimers.clear();
+  }
+
+  // Declared here, with the timers, because deep landings can start part two from the intro branch below.
+  let transitionStarted = false;
+
+  // Built before the intro branch below, whose deep-link path can enter part two at once.
+  const starsLower = buildLowerStars();
 
   // ---------- Image preload + intro ---------- //
   // How long a return visit skips the Eryri photo for (5 hours, stored in localStorage
@@ -49,11 +88,23 @@ window.addEventListener('DOMContentLoaded', () => {
     eryriImage.style.display = 'none';
     loadingState.style.display = 'none';
     beginPrompt.style.display = 'none';
-    setTimeout(() => themeToggle.classList.add('visible'), 150);
-    setTimeout(() => h1.classList.add('reveal'), 150);
-    setTimeout(() => h2.classList.add('reveal'), 600);
-    setTimeout(() => scrollPrompt.classList.add('reveal'), 1100);
-    setTimeout(() => document.body.classList.remove('intro-locked'), 2000);
+    if (hashTarget && hashTarget.id !== 'hero') {
+      // Deep return landing: settle on the section now, with the hero state
+      // completed, rather than revealing at the top first and travelling down.
+      document.body.classList.remove('intro-locked');
+      h1.classList.add('reveal');
+      h2.classList.add('reveal');
+      scrollPrompt.classList.add('reveal');
+      themeToggle.classList.add('visible');
+      hashTarget.scrollIntoView({ behavior: 'instant' });
+      enterPartTwoNow();
+    } else {
+      setTimeout(() => themeToggle.classList.add('visible'), 150);
+      setTimeout(() => h1.classList.add('reveal'), 150);
+      setTimeout(() => h2.classList.add('reveal'), 600);
+      setTimeout(() => scrollPrompt.classList.add('reveal'), 1100);
+      setTimeout(liftIntroLock, 2000);
+    }
   } else {
     const preloadImg = new Image();
     preloadImg.onload = preloadImg.onerror = () => {
@@ -71,7 +122,7 @@ window.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => h1.classList.add('reveal'), 1900);
       setTimeout(() => h2.classList.add('reveal'), 4000);
       setTimeout(() => scrollPrompt.classList.add('reveal'), 5400);
-      setTimeout(() => document.body.classList.remove('intro-locked'), 6000);
+      setTimeout(liftIntroLock, 6000);
     }, { once: true });
   }
 
@@ -98,12 +149,9 @@ window.addEventListener('DOMContentLoaded', () => {
     return lower;
   }
 
-  const starsLower = buildLowerStars();
-
   // ---------- Forward transition (hero one to hero part two) ----------
-  let transitionStarted = false;
 
-  function runTransition() {
+  function runTransition(instant = false) {
     if (transitionStarted) return;
     if (document.body.classList.contains('intro-locked')) return;
 
@@ -121,31 +169,44 @@ window.addEventListener('DOMContentLoaded', () => {
     heroGradient.classList.add('deepen');
     starsEl.classList.add('rise');
     starsLower.classList.add('rise');
-    setTimeout(() => starsLower.classList.add('reveal'), 400);
+    if (instant) {
+      starsLower.classList.add('reveal');
+    } else {
+      setTimeout(() => starsLower.classList.add('reveal'), 400);
+    }
 
     // Stagger part-two content — same rhythm as h1 / h2
     scheduleTransition(() => {
       ptH3.classList.remove('hide');
       ptH3.classList.add('reveal');
-    }, 1400);
+    }, 1400, instant);
 
     scheduleTransition(() => {
       ptP.classList.remove('hide');
       ptP.classList.add('reveal');
-    }, 3000);
+    }, 3000, instant);
 
     scheduleTransition(() => {
       ptButtons.classList.remove('hide');
       ptButtons.classList.add('reveal');
       siteNav.classList.add('visible');
       heroPartTwo.style.pointerEvents = 'auto';
-    }, 4200);
+    }, 4200, instant);
 
     // Show part-two scroll prompt then unlock
     scheduleTransition(() => {
       partTwoPrompt.classList.add('reveal');
       document.body.classList.remove('transition-locked');
-    }, 5400);
+    }, 5400, instant);
+  }
+
+  // Deep-linked landings jump straight to the settled part-two state, with no morph —
+  // the visitor is already looking at the section they linked to.
+  function enterPartTwoNow() {
+    document.documentElement.classList.add('no-transitions');
+    runTransition(true);
+    void document.documentElement.offsetWidth;
+    document.documentElement.classList.remove('no-transitions');
   }
 
   // ---------- Reverse transition (part two → part one) ----------
@@ -265,19 +326,4 @@ window.addEventListener('scroll', updatePartTwoPrompt, {
   window.addEventListener('touchstart', handleTouchStart, { passive: true });
   window.addEventListener('touchmove', handleTouchMove, { passive: false });
 
-  const transitionTimers = new Set();
-
-  function scheduleTransition(callback, delay) {
-    const timer = setTimeout(() => {
-      transitionTimers.delete(timer);
-      callback();
-    }, delay);
-
-    transitionTimers.add(timer);
-  }
-
-  function cancelTransitionTimers() {
-    transitionTimers.forEach(clearTimeout);
-    transitionTimers.clear();
-  }
 });

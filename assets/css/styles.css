@@ -221,6 +221,13 @@ html {
     --silhouette-glow 0.8s ease-in-out;
 }
 
+/* Deep-linked landings jump straight to the settled hero state, with no morph. */
+html.no-transitions *,
+html.no-transitions *::before,
+html.no-transitions *::after {
+  transition: none !important;
+}
+
 * {
   box-sizing: border-box;
 }
