@@ -19,7 +19,7 @@ window.addEventListener('DOMContentLoaded', () => {
       descriptionPlanning: 'Before development began, the direction was explored through wireframes and discussed with Peter. This helped confirm the structure, content hierarchy and overall feel before the site was built, ensuring the finished design matched his expectations.',
       services: 'Visual Identity / Web design / Development',
       initials: '01',
-      image: 'assets/images/peter-ward-website-screenshot.png',
+      image: 'assets/images/peter-ward-website-screenshot.webp',
       x: 22,
       y: 24,
       featured: true,
@@ -31,7 +31,7 @@ window.addEventListener('DOMContentLoaded', () => {
       description: 'Placeholder project description.',
       services: 'Visual Identity / Web design / Development',
       initials: '02',
-      image: 'assets/images/modmixx-website-screenshot.png',
+      image: 'assets/images/modmixx-website-screenshot.webp',
       x: 76,
       y: 27,
       url: 'https://modmixx.tech/'
@@ -42,7 +42,7 @@ window.addEventListener('DOMContentLoaded', () => {
       description: 'Placeholder project description.',
       services: 'UX / Ecommerce / Development',
       initials: '03',
-      image: 'assets/images/eclipse-protocol-website-screenshot.png',
+      image: 'assets/images/eclipse-protocol-website-screenshot.webp',
       x: 39,
       y: 62,
       url: 'https://eclipse-protocol-15d26c9e2a55.herokuapp.com/'
@@ -53,7 +53,7 @@ window.addEventListener('DOMContentLoaded', () => {
       description: 'Placeholder project description.',
       services: 'Creative direction / Development / Design',
       initials: '04',
-      image: 'assets/images/echoes-of-the-crystal-cave-website-screenshot.png',
+      image: 'assets/images/echoes-of-the-crystal-cave-website-screenshot.webp',
       x: 68,
       y: 58,
       url: 'https://seren-hughes.github.io/crystal-cave/'
