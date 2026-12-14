@@ -10,7 +10,7 @@ window.addEventListener('DOMContentLoaded', () => {
     document.body.classList.remove('intro-locked');
     if (hashTarget) {
       hashTarget.scrollIntoView();
-      if (hashTarget.id !== 'hero') enterPartTwoNow();
+      if (hashTarget.id !== 'home') enterPartTwoNow();
     }
   }
 
@@ -88,7 +88,7 @@ window.addEventListener('DOMContentLoaded', () => {
     eryriImage.style.display = 'none';
     loadingState.style.display = 'none';
     beginPrompt.style.display = 'none';
-    if (hashTarget && hashTarget.id !== 'hero') {
+    if (hashTarget && hashTarget.id !== 'home') {
       // Deep return landing: settle on the section now, with the hero state
       // completed, rather than revealing at the top first and travelling down.
       document.body.classList.remove('intro-locked');
