@@ -8,6 +8,8 @@ window.addEventListener('DOMContentLoaded', () => {
   const dialogServices = document.getElementById('dialogServices');
   const dialogLink = document.getElementById('dialogLink');
   const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  // Set on pointerdown so clicks know whether they came from touch, mouse or keys.
+  let lastPointerType = '';
 
   // Each project stores both its content and its position in the constellation.
   // x and y are percentages used by the CSS and SVG coordinates
