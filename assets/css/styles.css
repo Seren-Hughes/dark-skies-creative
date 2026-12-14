@@ -842,6 +842,14 @@ h3 {
   justify-content: center;
 }
 
+/* Anchors styled as buttons, as the hero buttons were. */
+.hero-buttons .see-work,
+.hero-buttons .start-project {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+
 .hero-buttons .see-work {
   font-family: 'Inter', sans-serif;
   font-weight: 400;
@@ -880,6 +888,12 @@ h3 {
 .hero-buttons .start-project:hover {
   background: var(--accent);
   color: var(--sky-top);
+}
+
+.hero-buttons .see-work:focus-visible,
+.hero-buttons .start-project:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* ---------- Navbar ---------- */
