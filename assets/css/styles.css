@@ -226,7 +226,7 @@ html {
 }
 
 html {
-  scroll-snap-type: y proximity;
+  scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
 }
 
@@ -1120,6 +1120,8 @@ span.signoff-role {
 }
 
 h2#workHeading {
+  scroll-snap-align: start;
+  scroll-margin-top: var(--nav-offset);
   margin: 0 0 0;
   font-size: 1.1rem;
   font-weight: 300;
@@ -1523,6 +1525,7 @@ html[data-theme='light'] .project-node.is-selected .project-star {
 }
 
 h2#aboutHeading {
+  scroll-snap-align: start;
   scroll-margin-top: var(--nav-offset);
   margin: 0 0 0;
   font-size: 1.1rem;
@@ -1591,6 +1594,7 @@ h2#aboutHeading {
 }
 
 h2#contactHeading {
+  scroll-snap-align: start;
   scroll-margin-top: var(--nav-offset);
   margin: 0 0 0;
   font-size: 1.1rem;
@@ -1718,6 +1722,7 @@ h2#contactHeading {
   position: relative;
   z-index: 2;
   margin-top: clamp(64px, 10vw, 120px);
+  scroll-snap-align: start;
 }
 
 .footer-silhouette {
@@ -1873,9 +1878,17 @@ html[data-theme='light'] .footer-links a:focus-visible {
     gap: 8px 18px;
   }
 
-  /* Snap margin for services label to account for nav height on small screens */
+  /* Anchor and snap landings clear the taller stacked nav on small screens */
   .services,
-  .work {
+  .work,
+  .about,
+  .contact {
+    scroll-margin-top: 112px;
+  }
+
+  h2#workHeading,
+  h2#aboutHeading,
+  h2#contactHeading {
     scroll-margin-top: 112px;
   }.services {
     align-items: flex-start;
