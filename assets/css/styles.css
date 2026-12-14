@@ -1492,6 +1492,74 @@ html[data-theme='light'] .project-node.is-selected .project-star {
 }
 
 
+/* ---------- About section ---------- */
+.about {
+  position: relative;
+  z-index: 2;
+  padding: clamp(88px, 12vw, 140px) clamp(20px, 5vw, 64px);
+}
+
+.about-inner {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+}
+
+h2#aboutHeading {
+  scroll-margin-top: var(--nav-offset);
+  margin: 0 0 0;
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+  margin-top: 36px;
+}
+
+.about-map-wrap {
+  margin: 0;
+}
+
+.about-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-coast {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.2;
+  opacity: 0.5;
+  stroke-linejoin: round;
+}
+
+.map-counties {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 0.8;
+  opacity: 0.18;
+  stroke-linejoin: round;
+}
+
+.about-text p {
+  max-width: 62ch;
+  margin: 0 0 20px;
+  color: var(--ink-muted);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
 /* ---------- Contact section ---------- */
 .contact {
   position: relative;
@@ -1747,7 +1815,8 @@ html[data-theme='light'] .footer-links a:focus-visible {
     gap: 8px;
   }
 
-  .contact-layout {
+  .contact-layout,
+  .about-layout {
     grid-template-columns: 1fr;
   }
 }
