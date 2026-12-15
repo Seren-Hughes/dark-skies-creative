@@ -332,21 +332,42 @@ body {
 
 .begin-prompt span {
   position: absolute;
-  bottom: 48px;
+  bottom: 64px;
   left: 50%;
   transform: translateX(-50%);
+  padding: 11px 20px 12px;
+  border: 1px solid rgba(var(--ink-muted-rgb), 0.5);
+  border-radius: 999px;
+  background: rgba(var(--sky-top-rgb), 0.38);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 24px rgba(3, 5, 10, 0.35);
   color: var(--ink);
   font-size: 13px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  white-space: nowrap;
   animation: promptPulse 2.2s ease-in-out infinite;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+/* The pill is the visible affordance (the whole photo is the button), so it
+   answers hover and keyboard focus the way a button would. */
+.begin-prompt:hover span,
+.begin-prompt:focus-visible span {
+  border-color: var(--accent);
+  background: rgba(var(--sky-top-rgb), 0.58);
+}
+
+.begin-prompt:focus-visible {
+  outline: none;
 }
 
 @keyframes promptPulse {
 
   0%,
   100% {
-    opacity: 0.5;
+    opacity: 0.65;
   }
 
   50% {
@@ -476,6 +497,10 @@ html[data-theme='light'] .tip-dawn {
   html {
     transition: none;
   }
+
+  .begin-prompt span {
+    animation: none;
+  }
 }
 
 /* ---------- Eryri background image ---------- */
@@ -502,8 +527,21 @@ html[data-theme='light'] .tip-dawn {
   pointer-events: none;
 }
 
+/* Soft shade along the base so the begin prompt and caption stay readable over the snow. */
+.eryri-image::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38%;
+  background: linear-gradient(180deg, transparent, rgba(var(--sky-top-rgb), 0.5));
+  pointer-events: none;
+}
+
 .eryri-caption {
   position: absolute;
+  z-index: 1;
   bottom: 20px;
   right: 24px;
   color: var(--ink-muted);
@@ -1036,7 +1074,7 @@ h3 {
 .service-list {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: clamp(12px, 2vw, 20px) clamp(20px, 3vw, 36px);
   counter-reset: service;
   background: var(--panel-translucent);
   backdrop-filter: blur(2px);
@@ -2154,9 +2192,16 @@ h2#resourcesHeading {
 
   /* The desktop section paddings leave big empty bands between the stacked
      mobile sections — tighten the rhythm, keep the side padding. */
-  .work,
-  .about {
+  .work {
     padding-top: 48px;
+    padding-bottom: 32px;
+    /* Hug the constellation on small screens: its viewport-height minimum
+       left dead space underneath it, widening the gap before About. */
+    min-height: 0;
+  }
+
+  .about {
+    padding-top: 32px;
     padding-bottom: 48px;
   }
 
@@ -2191,10 +2236,6 @@ h2#resourcesHeading {
 }
 
 @media (max-width: 600px) {
-  .work {
-    min-height: 760px;
-  }
-
   .constellation {
     min-height: 570px;
     margin-top: 8px;
