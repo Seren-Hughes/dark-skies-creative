@@ -297,13 +297,16 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   function handleTouchMove(e) {
+    // Hero transitions only belong at the top of the page (as with the wheel
+    // handler above) — deep in a section a swipe is just ordinary reading scroll.
+    const atTop = window.scrollY <= 1;
     const delta = touchStartY - e.touches[0].clientY;
-    if (delta > 10 && !transitionStarted) {
+    if (delta > 10 && !transitionStarted && atTop) {
       e.preventDefault();
       runTransition();
     }
 
-    if (delta < -100 && transitionStarted) {
+    if (delta < -100 && transitionStarted && atTop) {
       e.preventDefault();
       reverseTransition();
     }

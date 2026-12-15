@@ -237,6 +237,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Mandatory snap only suits roomy fine-pointer viewports. On phones and tablets the
+   sections stack taller than the screen, so snapping fights touch scrolling and traps
+   readers at the headings — there the page scrolls freely. */
+@media (max-width: 720px), (pointer: coarse) {
+  html {
+    scroll-snap-type: none;
+  }
+}
+
 /* Freeze the page behind the project dialog so its own scrolling never chains to the page. */
 html:has(.project-dialog[open]) {
   overflow: hidden;
@@ -2130,6 +2139,7 @@ h2#resourcesHeading {
     scroll-margin-top: 112px;
   }.services {
     align-items: flex-start;
+    --services-top-space: 72px;
   }
 
   .service-row {
@@ -2140,6 +2150,43 @@ h2#resourcesHeading {
   .contact-layout,
   .about-layout {
     grid-template-columns: 1fr;
+  }
+
+  /* The desktop section paddings leave big empty bands between the stacked
+     mobile sections — tighten the rhythm, keep the side padding. */
+  .work,
+  .about {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .contact,
+  .resources {
+    padding-top: 48px;
+  }
+
+  .site-footer {
+    margin-top: 36px;
+  }
+
+  /* Clear the fixed sky toggle in the corner when scrolled to the very bottom. */
+  .footer-copy {
+    padding-bottom: 96px;
+  }
+
+  /* Anchor the photo preview to the viewport on small screens: centred on the
+     inline name it would spill off the edge, as the name sits at a line edge. */
+  .about-photo-preview {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(350px, calc(100vw - 32px), calc((100dvh - 80px) * 0.75));
+    transform: translate(-50%, calc(-50% + 8px));
+  }
+
+  .about-name:focus-visible .about-photo-preview,
+  .about-name.photo-open .about-photo-preview {
+    transform: translate(-50%, -50%);
   }
 }
 

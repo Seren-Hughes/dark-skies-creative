@@ -35,6 +35,14 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!nameButton.classList.contains('photo-open')) stopCycle();
   }
 
+  // A tap or click anywhere else dismisses a pinned preview, as does Escape.
+  function closePinnedPreview() {
+    if (!nameButton.classList.contains('photo-open')) return;
+    nameButton.classList.remove('photo-open');
+    nameButton.setAttribute('aria-expanded', 'false');
+    stopCycle();
+  }
+
   nameButton.addEventListener('mouseenter', openPreview);
   nameButton.addEventListener('mouseleave', closePreview);
   nameButton.addEventListener('focus', openPreview);
@@ -49,5 +57,13 @@ window.addEventListener('DOMContentLoaded', () => {
     } else {
       stopCycle();
     }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!nameButton.contains(event.target)) closePinnedPreview();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closePinnedPreview();
   });
 });
