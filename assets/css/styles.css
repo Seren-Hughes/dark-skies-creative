@@ -632,10 +632,38 @@ html[data-theme='light'] .tip-dawn {
   box-shadow: 0 0 10px 0 rgba(var(--star-rgb), 0.6);
 }
 
+/* Occasional shooting star: a short fading trail with a small glowing head at
+   its leading (right-hand) end. Spawned and animated by stars.js. */
+.shooting-star {
+  position: absolute;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(var(--star-rgb), 0.65));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shooting-star::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--star);
+  box-shadow: 0 0 5px 1px rgba(var(--star-rgb), 0.5);
+  transform: translateY(-50%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .star {
     animation: none;
     opacity: 0.6;
+  }
+
+  .shooting-star {
+    display: none;
   }
 }
 
