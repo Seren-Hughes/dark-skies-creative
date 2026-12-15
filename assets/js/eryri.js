@@ -106,12 +106,18 @@ window.addEventListener('DOMContentLoaded', () => {
       setTimeout(liftIntroLock, 2000);
     }
   } else {
-    const preloadImg = new Image();
-    preloadImg.onload = preloadImg.onerror = () => {
+    // The photo is a real <img> in the markup, so it starts loading as soon as
+    // the parser reaches it; here we only wait for that load to finish.
+    const eryriPhoto = eryriImage.querySelector('img');
+    const showBeginPrompt = () => {
       loadingState.classList.add('hidden');
       beginPrompt.classList.add('visible');
     };
-    preloadImg.src = 'assets/images/eryri-dark-skies.jpg';
+    if (eryriPhoto.complete) {
+      showBeginPrompt();
+    } else {
+      eryriPhoto.onload = eryriPhoto.onerror = showBeginPrompt;
+    }
 
     beginPrompt.addEventListener('click', () => {
       rememberIntro();

@@ -15,10 +15,10 @@ window.addEventListener('DOMContentLoaded', () => {
   // x and y are percentages used by the CSS and SVG coordinates
   const projects = [
     {
-      title: 'Peter Ward - Journalist & Author',
-      shortDescription: 'With bylines in The Atlantic, The Guardian, Wired and GQ, two published books, and media/speaking engagements, his portfolio needed to reflect his professional accomplishments and personal brand.',
-      descriptionIntro: "Designed to feel like an independent news publication rather than a conventional author website. Typography-led layouts, a restrained palette and sparing use of red create an editorial identity while keeping the focus on Peter's work.",
-      descriptionPlanning: 'Before development began, the direction was explored through wireframes and discussed with Peter. This helped confirm the structure, content hierarchy and overall feel before the site was built, ensuring the finished design matched his expectations.',
+      title: 'Peter Ward | Journalist & Author',
+      shortDescription: 'With bylines in The Atlantic, The Guardian, WIRED and GQ, two published books and regular media and speaking engagements, Peter needed a portfolio that reflected the breadth of his work and established professional profile.',
+      descriptionIntro: 'I chose an editorial direction inspired by news publications, rather than the conventional approach to author websites. The typography-led layouts, restrained colour palette and touches of red were all considered choices, designed to give Peter a recognisable visual identity while keeping the focus on his writing and wider work.',
+      descriptionPlanning: 'The design was developed through wireframes, exploring how best to organise and present his work before moving into development. Every element was considered in relation to the overall identity, from the page structure to the typography and finer visual details.',
       services: 'Visual Identity / Web design / Development',
       initials: '01',
       image: 'assets/images/peter-ward-website-screenshot.webp',
@@ -28,11 +28,13 @@ window.addEventListener('DOMContentLoaded', () => {
       url: 'https://peterwardwriter.com/'
     },
     {
-      title: 'modmixx',
-      shortDescription: 'modmixx is a music-sharing platform where creators can upload their tracks, follow each other, and give and receive feedback in a safe, inclusive space. I designed and built the site, including its audio analysis tools.',
-      descriptionIntro: 'Built for independent musicians rather than algorithms, modmixx is about connection over competition: upload a track, share it with people who will actually listen, and get thoughtful feedback. Audio tools sit alongside the player — a spectrogram, EQ view, stereo width and loudness visualisers — so creators can look at their sound as closely as they listen to it.',
-      descriptionPlanning: 'The design was worked through in wireframes first — profiles, track pages, uploads and comments — and iterated as the platform grew, with the audio tools added as the listening experience took shape.',
-      services: 'Visual Identity / Web design / Development',
+      title: 'modmixx | Music Community Platform',
+      shortDescription: "An independent music-sharing platform I'm designing and building from the ground up. Modmixx brings together music sharing, creative feedback and interactive audio tools, with a focus on building a more supportive space for independent musicians.",
+      descriptionIntro: "modmixx is an ongoing project of my own, built around a simple idea: music deserves to be heard by people, not just fed to algorithms. The platform gives independent musicians a place to share their work, discover other creators and exchange feedback in a supportive environment, with particular consideration for people who are often under-represented in music production and beat-making.",
+      descriptionPlanning: "I developed the visual identity from scratch, including the logo, colour palette and interface design. The platform itself is built around custom functionality, from its audio player and interactive analysis tools to user profiles, track uploads and a dedicated content management system.",
+      descriptionExtra: "I've also integrated API-based content moderation and built an administration dashboard to help manage the platform and support a safe, constructive community as it grows.",
+      descriptionExtra2: 'Currently in active development, modmixx is approaching its first beta testing phase.',
+      services: 'Brand identity / UI & UX design / Web application development',
       initials: '02',
       image: 'assets/images/modmixx-website-screenshot.webp',
       x: 76,
@@ -40,11 +42,13 @@ window.addEventListener('DOMContentLoaded', () => {
       url: 'https://modmixx.tech/'
     },
     {
-      title: 'Eclipse Protocol',
-      shortDescription: 'Eclipse Protocol is an online store for digital game products — credits, downloadable content and full games — with accounts, secure checkout and an admin side for managing products and orders.',
-      descriptionIntro: 'The store had to do a lot quietly in the background: product pages, baskets, secure payment, licence delivery and order history, all without getting in the way of the science-fiction world the products belong to. The design keeps the storefront clean and game-like, while the checkout journey stays short and uncluttered.',
-      descriptionPlanning: 'User journeys were mapped out in wireframes and user stories before development — browsing, buying, delivery and account management — so the build could follow a clear plan for how customers and administrators would each use the store.',
-      services: 'UX / Ecommerce / Development',
+      title: 'Eclipse Protocol | E-commerce Concept',
+      shortDescription: 'A fictional digital games storefront, designed and built as an e-commerce concept. The project explores the customer journey, from browsing digital products and managing a basket through to checkout and order management.',
+      descriptionIntro: 'A fictional digital games storefront, designed and built as an e-commerce concept. The project explores the customer journey, from browsing digital products and managing a basket through to checkout and order management.',
+      descriptionPlanning: 'Set within a science-fiction gaming world, Eclipse Protocol sells digital game credits, downloadable content and full games. The challenge was to create a storefront that felt connected to its subject matter while keeping the shopping experience straightforward.',
+      descriptionExtra: 'I designed the user experience around the full buying journey, including product discovery, account management, basket and checkout. Behind the storefront, the project also includes product and order management, with functionality for handling digital purchases and licence delivery.',
+      descriptionExtra2: 'Wireframes and user stories helped map out the different journeys before development, covering both the customer-facing store and its administration.',
+      services: 'UX design / E-commerce / Development',
       initials: '03',
       image: 'assets/images/eclipse-protocol-website-screenshot.webp',
       x: 39,
@@ -52,11 +56,12 @@ window.addEventListener('DOMContentLoaded', () => {
       url: 'https://eclipse-protocol-15d26c9e2a55.herokuapp.com/'
     },
     {
-      title: 'Echoes of the Crystal Cave',
-      shortDescription: 'Echoes of the Crystal Cave is an interactive musical memory game set in a glowing cave, where you listen to a sequence of tones and play it back to guide a bat on its way.',
-      descriptionIntro: 'Part game, part instrument: each crystal in the cave makes its own sound, and the challenge is remembering and repeating the melody as the sequences grow. Sound comes first here — the visuals, glow and pacing are built around listening, echoing the audio work I did for years before moving into web design.',
-      descriptionPlanning: 'Gameplay was prototyped and played through as it was built — difficulty, sound sets and responsiveness were tuned by ear and by hand until the cave felt right to explore.',
-      services: 'Creative direction / Development / Design',
+      title: 'Echoes of the Crystal Cave | Interactive Music Game',
+      shortDescription: 'An interactive musical memory game where players listen to sequences of notes and repeat them to guide a little bat through a glowing crystal cave. A playful exploration of sound, memory and interaction.',
+      descriptionIntro: 'Part memory game, part musical playground. Each crystal produces its own tone, and players must listen carefully and repeat increasingly complex sequences to help the bat find its way through the cave.',
+      descriptionPlanning: 'Sound was the starting point for this project, with the visuals and interactions built around the listening experience. I created the visual assets using Photoshop and Tiled, developing the cave environment, crystals and characters to give the game its own look and atmosphere.',
+      descriptionExtra: "The game is an ongoing creative project, which I'd like to develop further into a simple music learning platform, with MIDI functionality and more opportunities to explore sound through play.",
+      services: 'Creative direction / Visual design / Interactive development',
       initials: '04',
       image: 'assets/images/echoes-of-the-crystal-cave-website-screenshot.webp',
       x: 68,
@@ -72,6 +77,8 @@ window.addEventListener('DOMContentLoaded', () => {
       class="project-preview-art"
       src="${project.image}"
       alt="${project.title}"
+      loading="lazy"
+      decoding="async"
     >
     <button class="preview-close" type="button" aria-label="Close preview">&times;</button>
     <h3>${project.title}</h3>
@@ -163,7 +170,9 @@ window.addEventListener('DOMContentLoaded', () => {
 
       star.addEventListener('click', (event) => {
         if (lastPointerType === 'touch') {
-          selectProject(node.classList.contains('is-selected') ? null : node);
+          const selected = !node.classList.contains('is-selected');
+          selectProject(selected ? node : null);
+          if (selected) fitPreview(preview);
           return;
         }
 
@@ -177,11 +186,17 @@ window.addEventListener('DOMContentLoaded', () => {
       if (!isTouch) {
         // Keep the expanded state accurate for screen readers while the preview shows on hover/focus.
         const setExpanded = (expanded) => star.setAttribute('aria-expanded', String(expanded));
-        node.addEventListener('mouseenter', () => setExpanded(true));
+        node.addEventListener('mouseenter', () => {
+          setExpanded(true);
+          fitPreview(preview);
+        });
         node.addEventListener('mouseleave', () => {
           if (!node.matches(':has(:focus-visible)')) setExpanded(false);
         });
-        node.addEventListener('focusin', () => setExpanded(true));
+        node.addEventListener('focusin', () => {
+          setExpanded(true);
+          fitPreview(preview);
+        });
         node.addEventListener('focusout', (event) => {
           if (!node.contains(event.relatedTarget)) setExpanded(false);
         });
@@ -200,6 +215,25 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Nudge a preview back inside the viewport when its star sits near an edge,
+  // so no text is lost below the fold in short windows. The settled position is
+  // derived by removing the current transform, so repeat calls stay stable.
+  function fitPreview(preview) {
+    const rect = preview.getBoundingClientRect();
+    const matrix = /matrix\(([^)]+)\)/.exec(getComputedStyle(preview).transform);
+    const currentY = matrix ? parseFloat(matrix[1].split(',')[5]) || 0 : 0;
+    const settledTop = rect.top - currentY;
+    const settledBottom = rect.bottom - currentY;
+    const margin = 12;
+    if (settledBottom > window.innerHeight - margin) {
+      preview.style.setProperty('--preview-shift', `${window.innerHeight - margin - settledBottom}px`);
+    } else if (settledTop < margin) {
+      preview.style.setProperty('--preview-shift', `${margin - settledTop}px`);
+    } else {
+      preview.style.removeProperty('--preview-shift');
+    }
+  }
+
   // Copy the selected project's data into the dialog, then display it.
   function openProject(project) {
     dialogPreview.innerHTML = `
@@ -209,6 +243,8 @@ window.addEventListener('DOMContentLoaded', () => {
       dialogDescription.innerHTML = `
         <p>${project.descriptionIntro}</p>
         <p>${project.descriptionPlanning}</p>
+        ${project.descriptionExtra ? `<p>${project.descriptionExtra}</p>` : ''}
+        ${project.descriptionExtra2 ? `<p>${project.descriptionExtra2}</p>` : ''}
       `;
     } else {
       dialogDescription.textContent = project.description;

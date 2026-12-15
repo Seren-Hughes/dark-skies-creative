@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-
 :root {
   --sky-top: #080b13;
   --sky-mid: #0f172a;
@@ -507,9 +505,6 @@ html[data-theme='light'] .tip-dawn {
 .eryri-image {
   position: absolute;
   inset: 0;
-  background-image: url('../images/eryri-dark-skies.jpg');
-  background-size: cover;
-  background-position: center;
   opacity: 1;
   z-index: 9;
   filter: brightness(1) blur(0px);
@@ -518,6 +513,16 @@ html[data-theme='light'] .tip-dawn {
     filter 2s ease-in-out,
     opacity 4.5s ease-in-out 0.5s,
     transform 3s ease-in-out;
+}
+
+/* The photo itself is an <img> so the browser discovers it during HTML parsing
+   (with a size suited to the viewport) instead of after the stylesheet loads. */
+.eryri-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .eryri-image.fade-out {
@@ -1301,8 +1306,16 @@ html[data-theme='light'] .project-node.is-selected .project-star {
   opacity: 0;
   pointer-events: none;
   --preview-x: -50%;
-  transform: translate(var(--preview-x), 8px);
+  transform: translate(var(--preview-x), calc(8px + var(--preview-shift, 0px)));
   transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Roomier previews above the phone breakpoint: the longer blurbs wrap into
+   fewer lines, so the cards stay shorter and clear of the viewport edge. */
+@media (min-width: 721px) {
+  .project-preview {
+    width: 280px;
+  }
 }
 
 .project-preview::before {
@@ -1317,7 +1330,7 @@ html[data-theme='light'] .project-node.is-selected .project-star {
 .project-node:has(:focus-visible) .project-preview,
 .project-node.is-selected .project-preview {
   opacity: 1;
-  transform: translate(var(--preview-x), 0);
+  transform: translate(var(--preview-x), var(--preview-shift, 0px));
   pointer-events: auto;
 }
 
@@ -1338,12 +1351,12 @@ html[data-theme='light'] .project-node.is-selected .project-star {
 
   .project-node:hover .project-preview {
     opacity: 1;
-    transform: translate(var(--preview-x), 0);
+    transform: translate(var(--preview-x), var(--preview-shift, 0px));
     pointer-events: auto;
   }
 
   .project-node.preview-above:hover .project-preview {
-    transform: translate(var(--preview-x), 0);
+    transform: translate(var(--preview-x), var(--preview-shift, 0px));
   }
 
   /* Desktop previews close on pointer-out, so the explicit close control is touch-only. */
@@ -1447,12 +1460,12 @@ html[data-theme='light'] .project-node.is-selected .project-star {
 .project-node.preview-above .project-preview {
   top: auto;
   bottom: calc(100% + 14px);
-  transform: translate(var(--preview-x), -8px);
+  transform: translate(var(--preview-x), calc(-8px + var(--preview-shift, 0px)));
 }
 
 .project-node.preview-above:has(:focus-visible) .project-preview,
 .project-node.preview-above.is-selected .project-preview {
-  transform: translate(var(--preview-x), 0);
+  transform: translate(var(--preview-x), var(--preview-shift, 0px));
 }
 
 .project-node.preview-above .project-preview::before {
@@ -2091,27 +2104,42 @@ h2#resourcesHeading {
 }
 
 /* ---------- 404 page ---------- */
+/* One-screen page: locked to the viewport height so the silhouette always
+   sits at the bottom, with no scrolling on shorter windows. */
 .not-found {
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
 }
 
+/* Flex, not grid: when the tracks overflow a short viewport the grid rows
+   shrink and overlap, putting the message inside the constellation. Safe
+   centring falls back to start alignment on overflow, so the stack never
+   spills up under the nav. */
 .not-found-main {
   position: relative;
   z-index: 2;
   flex: 1;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 24px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 40px;
   padding: 96px 20px 32px;
   text-align: center;
 }
 
+.not-found-main > * {
+  flex: none;
+}
+
 .constellation-404 {
   display: block;
-  width: min(600px, 86vw);
+  /* Width is also capped by the viewport height (85.5svh = 38svh tall at the
+     720x320 ratio) so the drawing shrinks proportionally on short windows. */
+  width: min(600px, 86vw, 85.5svh);
   height: auto;
 }
 
@@ -2138,10 +2166,31 @@ h2#resourcesHeading {
 
 .not-found-message {
   max-width: 44ch;
-  margin: 0;
+  /* Extra air between the constellation and the message, on top of the grid gap. */
+  margin: 32px 0 0;
   color: var(--ink-muted);
   font-weight: 300;
   line-height: 1.65;
+}
+
+/* Below this height the centred stack no longer fits, so anchor it to the top
+   (the padding clears the nav) and let overflow spill over the silhouette's
+   empty sky instead. */
+@media (max-height: 830px) {
+  .not-found-main {
+    justify-content: flex-start;
+  }
+}
+
+/* On short windows the constellation gives way instead. */
+@media (max-height: 700px) {
+  .not-found-message {
+    margin-top: 12px;
+  }
+
+  .constellation-404 {
+    width: min(600px, 86vw, 67.5svh);
+  }
 }
 
 /* -------------------------------------------- */
