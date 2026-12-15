@@ -32,7 +32,14 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/css/styles.css" />
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script>
+    /* Called by the Turnstile script once it has loaded; assets/js/contact.js listens for this. */
+    window.onContactTurnstile = function () {
+      window.turnstileLoaded = true;
+      window.dispatchEvent(new Event('turnstile-ready'));
+    };
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onContactTurnstile" async defer></script>
 </head>
 
 <body class="intro-locked">
@@ -225,7 +232,7 @@
         <div class="about-text">
           <p>
             Dark Skies Creative is a small, independent studio for web design and branding,
-            run by me, <button class="about-name" type="button" aria-expanded="false" aria-label="Seren Hughes — show photos">Seren Hughes<span class="about-photo-preview" aria-hidden="true"><span class="about-photo-stack"><img class="is-active" src="assets/images/seren-clwydian-range.webp" alt="" width="400" height="500"><img src="assets/images/seren-and-leeloo.webp" alt="" width="402" height="509"><img src="assets/images/seren-chester-suspension-bridge.webp" alt="" width="600" height="800"><img src="assets/images/seren-old-dee-bridge.webp" alt="" width="600" height="800"></span></span></button>. I design and build every site myself, and when a project
+            run by me, <button class="about-name" type="button" aria-expanded="false" aria-label="Seren Hughes — show photos">Seren Hughes<span class="about-photo-preview" aria-hidden="true"><span class="about-photo-stack"><img src="assets/images/seren-and-leeloo.webp" alt="" width="402" height="509"><img src="assets/images/seren-chester-suspension-bridge.webp" alt="" width="600" height="800"><img src="assets/images/seren-old-dee-bridge.webp" alt="" width="600" height="800"></span></span></button>. I design and build every site myself, and when a project
             needs more, like a copywriter, a photographer or another developer, I bring in
             people I trust.
           </p>
@@ -290,9 +297,7 @@
             <label for="contactMessage">Your message</label>
             <textarea id="contactMessage" name="message" rows="6" required></textarea>
           </div>
-          <!-- Replace the test site key with the real Turnstile site key at deploy time. -->
-          <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-action="contact"
-            data-size="compact" data-appearance="interaction-only"></div>
+          <div id="contactTurnstile" data-sitekey="0x4AAAAAAGvvblH7yL-60yuk"></div>
           <button class="form-submit" type="submit">Send</button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>

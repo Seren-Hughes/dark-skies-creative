@@ -13,8 +13,8 @@
     { "name": "EMAIL", "allowed_sender_addresses": ["hello@darkskiescreative.co.uk"] }
   ],
   "vars": {
-    // Replace with the verified destination address (your own inbox) at deploy time.
-    "TO_ADDRESS": "you@example.com",
-    "TURNSTILE_HOSTNAMES": "darkskiescreative.co.uk,localhost"
+    // The verified destination address: form enquiries land in this inbox.
+    "TO_ADDRESS": "seren.hughes@gmail.com",
+    "TURNSTILE_HOSTNAMES": "darkskiescreative.co.uk,www.darkskiescreative.co.uk"
   }
 }

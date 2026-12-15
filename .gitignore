@@ -5,6 +5,10 @@
 .dev.vars
 .dev.vars.*
 
+# Not part of the deployed site
+/media/
+/worker/
+
 node_modules/
 jslintcache/
 
@@ -34,3 +38,9 @@ config.yaml
 # Logs
 logs/
 *.log
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example

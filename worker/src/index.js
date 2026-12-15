@@ -66,6 +66,7 @@ export default {
     }
 
     if (!result.success || result.action !== 'contact' || !expectedHostnames.has(result.hostname)) {
+      console.log('Turnstile check:', result.success, result.action, result.hostname, result['error-codes']);
       return json({ ok: false, error: 'Verification failed. Please try again.' }, 403);
     }
 
@@ -78,6 +79,7 @@ export default {
         text: 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message + '\n'
       });
     } catch (error) {
+      console.log('Email send failed:', error && error.message ? error.message : error);
       return json({ ok: false, error: 'Sorry, that did not go through. Please email hello@darkskiescreative.co.uk instead.' }, 502);
     }
 
