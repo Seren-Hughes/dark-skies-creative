@@ -1904,6 +1904,9 @@ h2#contactHeading {
   display: block;
   width: 100%;
   height: clamp(120px, 22vw, 240px);
+  /* Decorative only — never let its box swallow clicks meant for content
+     layered over it (the 404 return button on shorter windows). */
+  pointer-events: none;
 }
 
 /* Below the silhouette the footer sits on the near slope colour, so the closest
