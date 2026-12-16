@@ -16,7 +16,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const projects = [
     {
       title: 'Peter Ward | Journalist & Author',
-      shortDescription: 'With bylines in The Atlantic, The Guardian, WIRED and GQ, two published books and regular media and speaking engagements, Peter needed a portfolio that reflected the breadth of his work and established professional profile.',
+      shortDescription: 'With bylines in The Atlantic, The Guardian, WIRED and GQ, two published books and regular media and speaking engagements, Peter needed a portfolio that showcased the breadth of his work and established professional profile.',
       descriptionIntro: 'I chose an editorial direction inspired by news publications, rather than the conventional approach to author websites. The typography-led layouts, restrained colour palette and touches of red were all considered choices, designed to give Peter a recognisable visual identity while keeping the focus on his writing and wider work.',
       descriptionPlanning: 'The design was developed through wireframes, exploring how best to organise and present his work before moving into development. Every element was considered in relation to the overall identity, from the page structure to the typography and finer visual details.',
       services: 'Visual Identity / Web design / Development',
@@ -29,8 +29,8 @@ window.addEventListener('DOMContentLoaded', () => {
     },
     {
       title: 'modmixx | Music Community Platform',
-      shortDescription: "An independent music-sharing platform I'm designing and building from the ground up. Modmixx brings together music sharing, creative feedback and interactive audio tools, with a focus on building a more supportive space for independent musicians.",
-      descriptionIntro: "modmixx is an ongoing project of my own, built around a simple idea: music deserves to be heard by people, not just fed to algorithms. The platform gives independent musicians a place to share their work, discover other creators and exchange feedback in a supportive environment, with particular consideration for people who are often under-represented in music production and beat-making.",
+      shortDescription: "An independent music-sharing platform I've designed and built from the ground up. Modmixx brings together music sharing, creative feedback and interactive audio tools, with a focus on building a more supportive space for independent musicians.",
+      descriptionIntro: "modmixx is an ongoing project of my own, built around a simple idea: music deserves to be heard by people, not just fed to algorithms. The platform gives independent musicians a place to share their work, discover other creators and exchange feedback in a supportive environment, with particular consideration for people who are often under-represented in music production.",
       descriptionPlanning: "I developed the visual identity from scratch, including the logo, colour palette and interface design. The platform itself is built around custom functionality, from its audio player and interactive analysis tools to user profiles, track uploads and a dedicated content management system.",
       descriptionExtra: "I've also integrated API-based content moderation and built an administration dashboard to help manage the platform and support a safe, constructive community as it grows.",
       descriptionExtra2: 'Currently in active development, modmixx is approaching its first beta testing phase.',
@@ -43,11 +43,10 @@ window.addEventListener('DOMContentLoaded', () => {
     },
     {
       title: 'Eclipse Protocol | E-commerce Concept',
-      shortDescription: 'A fictional digital games storefront, designed and built as an e-commerce concept. The project explores the customer journey, from browsing digital products and managing a basket through to checkout and order management.',
-      descriptionIntro: 'A fictional digital games storefront, designed and built as an e-commerce concept. The project explores the customer journey, from browsing digital products and managing a basket through to checkout and order management.',
-      descriptionPlanning: 'Set within a science-fiction gaming world, Eclipse Protocol sells digital game credits, downloadable content and full games. The challenge was to create a storefront that felt connected to its subject matter while keeping the shopping experience straightforward.',
-      descriptionExtra: 'I designed the user experience around the full buying journey, including product discovery, account management, basket and checkout. Behind the storefront, the project also includes product and order management, with functionality for handling digital purchases and licence delivery.',
-      descriptionExtra2: 'Wireframes and user stories helped map out the different journeys before development, covering both the customer-facing store and its administration.',
+      shortDescription: 'A fictional digital games storefront, designed and built as an e-commerce concept. The project explores the customer journey, from browsing digital products and managing a basket, through to checkout and order management.',
+      descriptionIntro: 'Set within the universe of a science-fiction game, Eclipse Protocol sells digital videogame credits, downloadable content and full games. The challenge was to create a storefront that felt connected to its subject matter while keeping the shopping experience straightforward.',
+      descriptionPlanning: 'I designed the user experience around the full buying journey, including product discovery, account management, basket and checkout. Behind the storefront, the project also includes product and order management, with functionality for handling digital purchases and licence delivery.',
+      descriptionExtra: 'Wireframes and user stories helped map out the different journeys before development, covering both the customer-facing store and its administration.',
       services: 'UX design / E-commerce / Development',
       initials: '03',
       image: 'assets/images/eclipse-protocol-website-screenshot.webp',
