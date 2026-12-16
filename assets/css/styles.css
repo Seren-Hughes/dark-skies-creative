@@ -1020,6 +1020,14 @@ h3 {
     visibility 0s;
 }
 
+/* Navbar labels are controls, not copyable text — stop drag/double-click
+   highlighting them. Scoped to the nav only; page text stays selectable. */
+.site-nav,
+.site-nav a {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 .nav-brand {
   font-size: 13px;
   font-weight: 400;
