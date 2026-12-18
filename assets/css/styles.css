@@ -1122,6 +1122,7 @@ h3 {
   border-radius: 9px;
 }
 
+
 .service-row {
   counter-increment: service;
   display: grid;
@@ -1678,12 +1679,25 @@ h2#aboutHeading {
   stroke-linejoin: round;
 }
 
+/* Same translucent backing as the service list, for readability over the sky. */
+.about-text {
+  background: var(--panel-translucent);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  border-radius: 9px;
+  padding: clamp(20px, 3vw, 36px);
+}
+
 .about-text p {
   max-width: 62ch;
   margin: 0 0 20px;
   color: var(--ink-muted);
   font-weight: 300;
   line-height: 1.7;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
 }
 
 /* The name is a small discovery: hover, focus or tap it for a cycling photo preview. */
@@ -1791,12 +1805,25 @@ h2#contactHeading {
   margin-top: 36px;
 }
 
+/* Same translucent backing as the service list, for readability over the sky. */
+.contact-details {
+  background: var(--panel-translucent);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  border-radius: 9px;
+  padding: clamp(20px, 3vw, 36px);
+}
+
 .contact-details p {
   max-width: 42ch;
   margin: 0 0 20px;
   color: var(--ink-muted);
   font-weight: 300;
   line-height: 1.65;
+}
+
+.contact-details p:last-child {
+  margin-bottom: 0;
 }
 
 .contact-email {
@@ -2069,12 +2096,18 @@ h2#resourcesHeading {
 }
 
 /* ---------- Resource articles ---------- */
+/* Same translucent backing as the service list, behind the whole article
+   column so long-form text stays readable over the sky. */
 .article {
   position: relative;
   z-index: 2;
   width: min(100%, 760px);
   margin: 0 auto;
-  padding: clamp(120px, 18vh, 170px) 20px 72px;
+  background: var(--panel-translucent);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  border-radius: 9px;
+  padding: clamp(120px, 18vh, 170px) clamp(20px, 4vw, 32px) 72px;
 }
 
 .article-kicker {
