@@ -4,8 +4,8 @@ window.addEventListener('DOMContentLoaded', () => {
   const hashTarget = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
   if (!hashTarget) window.scrollTo(0, 0);
 
-  // Deep landings arrive at their section once the lock lifts, and enter part two
-  // straight away — otherwise the nav, which only appears in that transition, never shows.
+  // Lifts the intro lock once the reveals finish. Only bare and #home
+  // landings reach here — section landings bypass the intro altogether below.
   function liftIntroLock() {
     document.body.classList.remove('intro-locked');
     if (hashTarget) {
@@ -80,7 +80,24 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  if (hasSeenIntro()) {
+  // Section landings (/#contact and the like) bypass the intro entirely: the
+  // photo and its scroll lock belong only to bare and #home landings. Holding
+  // the lock here stranded a restored tab at the section — fragment-scrolled
+  // into place, locked, with the begin prompt off-screen at the top. Settle
+  // straight onto the section, unlocked, with the hero state completed.
+  if (hashTarget && hashTarget.id !== 'home') {
+    eryriImage.style.display = 'none';
+    loadingState.style.display = 'none';
+    beginPrompt.style.display = 'none';
+    rememberIntro();
+    document.body.classList.remove('intro-locked');
+    h1.classList.add('reveal');
+    h2.classList.add('reveal');
+    scrollPrompt.classList.add('reveal');
+    themeToggle.classList.add('visible');
+    hashTarget.scrollIntoView({ behavior: 'instant' });
+    enterPartTwoNow();
+  } else if (hasSeenIntro()) {
     // Return visit: no photo, no tap-to-begin — but the scroll lock stays held until
     // the title reveals have finished, so scrolling mid-reveal cannot jump the hero
     // transition in early. The head script has already hidden the photo before paint
@@ -88,23 +105,11 @@ window.addEventListener('DOMContentLoaded', () => {
     eryriImage.style.display = 'none';
     loadingState.style.display = 'none';
     beginPrompt.style.display = 'none';
-    if (hashTarget && hashTarget.id !== 'home') {
-      // Deep return landing: settle on the section now, with the hero state
-      // completed, rather than revealing at the top first and travelling down.
-      document.body.classList.remove('intro-locked');
-      h1.classList.add('reveal');
-      h2.classList.add('reveal');
-      scrollPrompt.classList.add('reveal');
-      themeToggle.classList.add('visible');
-      hashTarget.scrollIntoView({ behavior: 'instant' });
-      enterPartTwoNow();
-    } else {
-      setTimeout(() => themeToggle.classList.add('visible'), 150);
-      setTimeout(() => h1.classList.add('reveal'), 150);
-      setTimeout(() => h2.classList.add('reveal'), 600);
-      setTimeout(() => scrollPrompt.classList.add('reveal'), 1100);
-      setTimeout(liftIntroLock, 2000);
-    }
+    setTimeout(() => themeToggle.classList.add('visible'), 150);
+    setTimeout(() => h1.classList.add('reveal'), 150);
+    setTimeout(() => h2.classList.add('reveal'), 600);
+    setTimeout(() => scrollPrompt.classList.add('reveal'), 1100);
+    setTimeout(liftIntroLock, 2000);
   } else {
     // The photo is a real <img> in the markup, so it starts loading as soon as
     // the parser reaches it; here we only wait for that load to finish.
