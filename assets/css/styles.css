@@ -70,8 +70,8 @@ html[data-theme='light'] {
   --ink-rgb: 38, 34, 61;
   --ink-muted: #35304e;
   --ink-muted-rgb: 53, 48, 78;
-  --accent: #4a2e06;
-  --accent-rgb: 74, 46, 6;
+  --accent: #8a3049;
+  --accent-rgb: 138, 48, 73;
   --panel: rgba(250, 243, 232, 0.94);
   --panel-translucent: rgba(250, 243, 232, 0.38);
   --dialog-bg: #f8efe3;
@@ -1898,6 +1898,14 @@ h2#contactHeading {
 .form-submit:hover:not(:disabled) {
   background: var(--accent);
   color: var(--sky-top);
+}
+
+/* At dawn the accent is a mid coral, so the pale-blue hover text would fail
+   contrast on it — use the warm star colour there instead. */
+html[data-theme='light'] .hero-buttons .start-project:hover,
+html[data-theme='light'] .return-home:hover,
+html[data-theme='light'] .form-submit:hover:not(:disabled) {
+  color: var(--star);
 }
 
 .form-submit:disabled {
