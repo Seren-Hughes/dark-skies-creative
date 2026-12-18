@@ -77,8 +77,8 @@ html[data-theme='light'] {
   --dialog-bg: #f8efe3;
   --backdrop: rgba(43, 32, 54, 0.55);
   --preview-gradient: linear-gradient(135deg, #cfc0d8, #8f86ad 70%);
-  --constellation-line: rgba(38, 34, 61, 0.55);
-  --constellation-glow: rgba(38, 34, 61, 0.35);
+  --constellation-line: rgba(246, 236, 221, 0.7);
+  --constellation-glow: rgba(246, 236, 221, 0.9);
   --silhouette-glow: rgb(255, 205, 160);
 }
 
@@ -1307,23 +1307,21 @@ h2#workHeading {
   outline-offset: 4px;
 }
 
-/* Project stars need a darker halo to read against the light sky. */
-html[data-theme='light'] .project-star {
-  box-shadow: 0 0 0 5px rgba(var(--ink-rgb), 0.08), 0 0 18px 5px rgba(var(--ink-rgb), 0.35);
-}
-
+/* At dawn the stars keep the dusk-style pale glow rather than a dark halo;
+   only the featured star needs a pin here, because its base glow uses the
+   accent colour, which is a dark brown in the light sky. */
 html[data-theme='light'] .project-star.featured {
-  box-shadow: 0 0 0 8px rgba(var(--accent-rgb), 0.15), 0 0 28px 9px rgba(var(--accent-rgb), 0.55);
+  box-shadow: 0 0 0 8px rgba(var(--star-rgb), 0.09), 0 0 28px 9px rgba(var(--star-rgb), 0.75);
 }
 
-html[data-theme='light'] .project-node:has(:focus-visible) .project-star,
-html[data-theme='light'] .project-node.is-selected .project-star {
-  box-shadow: 0 0 0 8px rgba(var(--ink-rgb), 0.12), 0 0 30px 10px rgba(var(--ink-rgb), 0.45);
+html[data-theme='light'] .project-node:has(:focus-visible) .project-star.featured,
+html[data-theme='light'] .project-node.is-selected .project-star.featured {
+  box-shadow: 0 0 0 10px rgba(var(--star-rgb), 0.14), 0 0 38px 14px rgba(var(--star-rgb), 0.9);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html[data-theme='light'] .project-node:hover .project-star {
-    box-shadow: 0 0 0 8px rgba(var(--ink-rgb), 0.12), 0 0 30px 10px rgba(var(--ink-rgb), 0.45);
+  html[data-theme='light'] .project-node:hover .project-star.featured {
+    box-shadow: 0 0 0 10px rgba(var(--star-rgb), 0.14), 0 0 38px 14px rgba(var(--star-rgb), 0.9);
   }
 }
 
