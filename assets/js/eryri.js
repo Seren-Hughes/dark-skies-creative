@@ -340,4 +340,41 @@ window.addEventListener('scroll', updatePartTwoPrompt, {
   window.addEventListener('touchstart', handleTouchStart, { passive: true });
   window.addEventListener('touchmove', handleTouchMove, { passive: false });
 
+  // ---------- Frozen tab recovery ----------
+  // Returning to a tab the browser froze (notably iOS back-forward cache)
+  // can leave timers pending at freeze time never firing, so a scroll lock
+  // that was on then stays on indefinitely - loaded page, no scrolling,
+  // until a manual reload. On a persisted restore, settle whichever state
+  // was in progress instead of waiting on those timers. Before the intro
+  // has begun (photo still awaiting its tap) there is nothing to settle.
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    if (!eryriImage.classList.contains('fade-out') && !hasSeenIntro()) return;
+
+    cancelTransitionTimers();
+    document.body.classList.remove('intro-locked', 'transition-locked');
+    themeToggle.classList.add('visible');
+
+    if (transitionStarted) {
+      [ptH3, ptP, ptButtons].forEach((element) => {
+        element.classList.remove('hide');
+        element.classList.add('reveal');
+      });
+      siteNav.classList.add('visible');
+      heroPartTwo.style.pointerEvents = 'auto';
+      partTwoPrompt.classList.add('reveal');
+      starsLower.classList.add('reveal');
+    } else {
+      heroContent.classList.remove('exit');
+      silhouette.classList.remove('slide-out');
+      heroGradient.classList.remove('deepen');
+      starsEl.classList.remove('rise');
+      starsLower.classList.remove('rise', 'reveal');
+      scrollPrompt.classList.remove('hide');
+      scrollPrompt.classList.add('reveal');
+      h1.classList.add('reveal');
+      h2.classList.add('reveal');
+    }
+  });
+
 });
