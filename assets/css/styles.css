@@ -1677,11 +1677,11 @@ h2#aboutHeading {
   stroke-linejoin: round;
 }
 
-/* Same translucent backing as the service list, for readability over the sky. */
+/* Same translucent backing as the service list, for readability over the sky.
+   No backdrop-filter here: it would make this panel the containing block for
+   the fixed photo preview inside it, breaking its viewport centring. */
 .about-text {
   background: var(--panel-translucent);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
   border-radius: 9px;
   padding: clamp(20px, 3vw, 36px);
 }

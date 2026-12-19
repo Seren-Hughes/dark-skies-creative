@@ -27,6 +27,12 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   function openPreview() {
+    // Some mobile browsers (notably Safari) never fetch lazy images inside
+    // the initially hidden preview, leaving an empty panel — force-load
+    // them now that the preview is actually being shown.
+    images.forEach((image) => {
+      image.loading = 'eager';
+    });
     show(0);
     startCycle();
   }
