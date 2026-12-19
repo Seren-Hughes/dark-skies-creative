@@ -49,11 +49,13 @@ window.addEventListener('DOMContentLoaded', () => {
   nameButton.addEventListener('blur', closePreview);
 
   // Taps (and clicks) pin the preview open or closed, since touch has no hover.
+  // Opening must activate the first photo here too: some mobile browsers fire
+  // click on tap without any preceding focus or mouseenter to do it.
   nameButton.addEventListener('click', () => {
     const open = nameButton.classList.toggle('photo-open');
     nameButton.setAttribute('aria-expanded', String(open));
     if (open) {
-      startCycle();
+      openPreview();
     } else {
       stopCycle();
     }
