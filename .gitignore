@@ -17,8 +17,6 @@ scripts/
 
 # Editor / OS / tooling
 .vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
 .continue/
 .continueignore
 Thumbs.db
