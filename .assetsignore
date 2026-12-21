@@ -13,3 +13,7 @@ node_modules
 .npmrc
 /media
 /worker
+# Local quality tooling (not deployed)
+/.github
+/scripts
+/.htmlvalidate.js

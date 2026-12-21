@@ -1,46 +1,31 @@
-# Environment variables
-.env
+# Dependencies (none are committed for this static site)
+node_modules/
 
-# Cloudflare Worker local secrets
+# Local secrets — never commit (the Worker Turnstile secret lives here
+# locally and in Cloudflare's secret store in production)
+.env
 .dev.vars
 .dev.vars.*
 
-# Not part of the deployed site
-/media/
-/worker/
+# Cloudflare local state
+.wrangler
 
-node_modules/
-jslintcache/
+# Local quality tooling (kept out of the repo on purpose)
+.github/
+scripts/
+.htmlvalidate.js
 
-# VS Code
+# Editor / OS / tooling
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
-
-# OS files
+.continue/
+.continueignore
 Thumbs.db
 ehthumbs.db
 Desktop.ini
 .DS_Store
 
-node_modules/
-dist/
-build/
-.cache/
-.vscode/
-.git/
-*.min.js
-*.map
-config.yaml
-.continue/
-.continueignore
-
 # Logs
 logs/
 *.log
-
-# wrangler files
-.wrangler
-.dev.vars*
-!.dev.vars.example
-!.env.example
