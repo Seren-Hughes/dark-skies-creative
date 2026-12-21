@@ -7,7 +7,8 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "routes": [
-    { "pattern": "darkskiescreative.co.uk/api/contact", "zone_name": "darkskiescreative.co.uk" }
+    { "pattern": "darkskiescreative.co.uk/api/contact", "zone_name": "darkskiescreative.co.uk" },
+    { "pattern": "www.darkskiescreative.co.uk/api/contact", "zone_name": "darkskiescreative.co.uk" }
   ],
   "send_email": [
     { "name": "EMAIL", "allowed_sender_addresses": ["hello@darkskiescreative.co.uk"] }
